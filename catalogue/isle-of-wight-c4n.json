@@ -1,0 +1,47 @@
+{
+ "t": "The Isle of Wight",
+ "updated": "2026-11-29",
+ "n": "The Isle of Wight paintings that are still with me, with the Needles first. Tap any picture for a closer look.",
+ "paintings": [
+  {
+   "t": "Needles September",
+   "loc": "The Needles, Isle of Wight",
+   "s": "80×30cm · Oil on board",
+   "p": "2760",
+   "room": "needles-september-wyr",
+   "img": "images/catalogue/needles-september-wyr.jpg",
+   "w": 1200,
+   "h": 450
+  },
+  {
+   "t": "Cowes Week",
+   "loc": "Cowes, Isle of Wight",
+   "s": "80×30cm · Oil on board",
+   "p": "2760",
+   "room": "cowes-week-zd2",
+   "img": "images/catalogue/cowes-week-zd2.jpg",
+   "w": 1200,
+   "h": 442
+  },
+  {
+   "t": "Royal Yacht Squadron",
+   "loc": "Cowes, Isle of Wight",
+   "s": "80×30cm · Oil on board",
+   "p": "2760",
+   "room": "royal-yacht-squadron-1v5",
+   "img": "images/catalogue/royal-yacht-squadron-1v5.jpg",
+   "w": 1200,
+   "h": 427
+  },
+  {
+   "t": "East Cowes Marina",
+   "loc": "East Cowes, Isle of Wight",
+   "s": "42×30cm · Oil on board",
+   "p": "1320",
+   "room": "east-cowes-marina",
+   "img": "images/catalogue/east-cowes-marina.jpg",
+   "w": 1200,
+   "h": 848
+  }
+ ]
+}
