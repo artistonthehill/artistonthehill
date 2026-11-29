@@ -14,14 +14,14 @@
    "h": 450
   },
   {
-   "t": "Cowes Week",
-   "loc": "Cowes, Isle of Wight",
+   "t": "Seaview in the Sun",
+   "loc": "Seaview, Isle of Wight",
    "s": "80×30cm · Oil on board",
    "p": "2760",
-   "room": "cowes-week-zd2",
-   "img": "images/catalogue/cowes-week-zd2.jpg",
+   "room": "seaview",
+   "img": "images/catalogue/seaview.jpg",
    "w": 1200,
-   "h": 442
+   "h": 414
   },
   {
    "t": "Royal Yacht Squadron",
@@ -42,6 +42,16 @@
    "img": "images/catalogue/east-cowes-marina.jpg",
    "w": 1200,
    "h": 848
+  },
+  {
+   "t": "Cowes Week",
+   "loc": "Cowes, Isle of Wight",
+   "s": "80×30cm · Oil on board",
+   "p": "2760",
+   "room": "cowes-week-zd2",
+   "img": "images/catalogue/cowes-week-zd2.jpg",
+   "w": 1200,
+   "h": 442
   }
  ]
 }
