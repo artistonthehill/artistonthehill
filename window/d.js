@@ -5,10 +5,10 @@
 'use strict';
 
 const APPR='tbl9yQ7FkorEIPhRU', QUEUE='tblX8CFGBU1Gb8b1T', INTEREST='tblOm2OI5T91fEhjh', LEDGER='tbllwlPramLaSIqY8', TOUCHES='tblCHCLgI4jZLXu5H';
-const AP={name:'fldRhU2H8OoPYKKbP',painting:'fldmqZ0cSKB9ZZjL7',kind:'fldJGd4OlYyE6L0jC',started:'fldd27wgeOqIHoM1X',state:'fldUDShSh2P5paj0Y',result:'fldUnFidzsFVwmBqU',people:'fldfvwC7ouNtJGoOl',queue:'flduIfiZHbIyoP5T3'};
+const AP={name:'fldRhU2H8OoPYKKbP',painting:'fldmqZ0cSKB9ZZjL7',kind:'fldJGd4OlYyE6L0jC',started:'fldd27wgeOqIHoM1X',state:'fldUDShSh2P5paj0Y',result:'fldUnFidzsFVwmBqU',people:'fldfvwC7ouNtJGoOl',queue:'flduIfiZHbIyoP5T3',notes:'fldvgf8GL0sxHYl0m'};
 const QU={name:'fld0kCjk87ERe9kID',appr:'fldM4S2u57pKrymfF',person:'fld8q9OghYnJstXTo',step:'fldXxjfk3CbwFLY6t',why:'fld6Nsrw0sGCHNqdF',channel:'fldDpbcg354LryJ3m',subject:'fldr0OiC8sLYpnV8H',words:'fldp4XRSnLAFJbzHE',due:'fldbQjMkoJmUI6EBl',state:'fld1FRrXpg12GwwRp',sentAt:'fldn1aijeVNUfxk7M'};
-const IN={code:'fldtGO7poSrEqdjQe',contact:'fldwoBk1IKLWTpk4g',channel:'fldxZUFngyekqKU7Z',opens:'fldWJQi06yFvwx0WS',lastOpen:'fldMFAsFfA12HlW39',touches:'fldcBwL6jQDskJPBn',replied:'fldILA0PzByCRNYiA',viewing:'fldNIRpHqOrqbAU7K',gently:'flddij9l7x1XV0rDE',no:'fldl9SXUZyKasogGv'};
-const IN_FIELDS=[IN.code,IN.contact,IN.channel,IN.opens,IN.lastOpen,IN.touches,IN.replied,IN.viewing,IN.gently,IN.no];
+const IN={code:'fldtGO7poSrEqdjQe',contact:'fldwoBk1IKLWTpk4g',channel:'fldxZUFngyekqKU7Z',opens:'fldWJQi06yFvwx0WS',lastOpen:'fldMFAsFfA12HlW39',touches:'fldcBwL6jQDskJPBn',replied:'fldILA0PzByCRNYiA',viewing:'fldNIRpHqOrqbAU7K',gently:'flddij9l7x1XV0rDE',no:'fldl9SXUZyKasogGv',place:'fldboQPth74TM2lsF'};
+const IN_FIELDS=[IN.code,IN.contact,IN.channel,IN.opens,IN.lastOpen,IN.touches,IN.replied,IN.viewing,IN.gently,IN.no,IN.place];
 const LG={entry:'fldK8eAwvwEka7wKV',date:'fldahipakXfqBxP22',who:'fldZ3e0YjKsEPIf3W',painting:'fldZCyRMJe3U032Jc',done:'fldT4YUVtEQpBgvr7',next:'fldeeY7FoU8qoUZrc'};
 const TC={name:'fldsiAJAM5gC2e6rW',date:'fldt6yVF9YB0kKTmv',person:'fldpd1f6j3RkNDrTA',channel:'fldf4oiyqrNFj2bu8',dir:'fldoVJYYr9lDfAiW6',gist:'fldKgCgs7UujRxaKu',painting:'fldgBtZ2UGc45brJU',by:'fldxOU6g7aHaMkCtb'};
 const TOUCH_CHANNEL={Email:'Email',WhatsApp:'WhatsApp',Messenger:'Facebook Messenger'};
@@ -106,6 +106,7 @@ function ppPersonHtml(p){
   let h='<button class="pp-name" data-pp-person="'+p.id+'">'+esc(first)+(open?' ▾':' ▸')+'</button>';
   if(open){ const tick=(k,label)=>'<button class="chip'+(p.f[IN[k]]?' on':'')+'" data-pp-tick="'+k+'" data-pp-id="'+p.id+'">'+label+'</button>';
     h+='<div class="pp-full"><div>'+esc(p.f[IN.contact]||'')+'</div><div class="note">'+esc(p.f[IN.channel]||'no address or number on file')+' · '+esc(p.f[IN.code]||'')+'</div>'+
+      (p.f[IN.place]?'<div class="note">'+esc(p.f[IN.place])+'</div>':'')+
       '<div class="note">Written to '+(+p.f[IN.touches]||0)+' · looked '+(+p.f[IN.opens]||0)+(p.f[IN.lastOpen]?' (last '+ppDay(p.f[IN.lastOpen])+')':'')+(p.f[IN.gently]?' · handle gently':'')+'</div>'+
       '<div class="chips" style="margin-top:8px">'+tick('replied','Replied')+tick('viewing','Viewing')+tick('no','Said no')+'</div></div>'; }
   return h;
@@ -147,7 +148,9 @@ function ppRender(){
     h+='<div class="pp-appr"><div class="pp-msghead"><b>'+esc(selName(a.f[AP.kind])||a.f[AP.name]||'Approach')+'</b><span class="pp-state '+st.toLowerCase()+'">'+esc(st)+'</span></div>'+
       '<div class="note" style="margin-top:2px">'+(a.f[AP.started]?'since '+ppDay(a.f[AP.started]):'not dated')+'</div>'+
       '<div style="margin-top:6px">'+(a.f[AP.result]?esc(a.f[AP.result]):'<span class="note">No result written yet — Lockup Sales fills this in.</span>')+'</div>'+
-      (ppl.length?'<div class="pp-people">'+ppl.map(ppPersonHtml).join('')+'</div>':'')+'</div>'; });
+      (ppl.length?'<div class="pp-people">'+ppl.map(ppPersonHtml).join('')+'</div>':'')+
+      (String(a.f[AP.notes]||'').trim()?'<button class="pp-name pp-notesbtn" data-pp-notes="'+a.id+'">Notes'+(PP.notesOpen===a.id?' \u25BE':' \u25B8')+'</button>'+(PP.notesOpen===a.id?'<div class="pp-full pp-notes">'+esc(a.f[AP.notes])+'</div>':''):'')+
+      (st==='Live'&&!a.f[AP.result]&&!ppIds(a.f[AP.queue]).length?'<div class="pp-strip">Started, and waiting for Lockup Sales to choose the people and write the messages. Nothing reaches that chat by itself: it picks this up from the Ledger the next time it is opened. To have it done now:<div class="pp-row"><button class="btn sec" data-pp-tell="'+a.id+'">Tell Lockup Sales now</button></div><div class="note" id="ppTell-'+a.id+'"></div></div>':'')+'</div>'; });
   h+='</section>';
   // ready to send
   h+='<section class="lpanel pp-ready"><h2>Ready to send</h2>';
@@ -173,6 +176,12 @@ function ppRender(){
   el.innerHTML=h;
   const on=(sel,fn)=>el.querySelectorAll(sel).forEach(b=>b.addEventListener('click',e=>fn(b,e)));
   on('[data-pp-person]',b=>{ PP.open=PP.open===b.dataset.ppPerson?null:b.dataset.ppPerson; ppRender(); });
+  on('[data-pp-notes]',b=>{ PP.notesOpen=PP.notesOpen===b.dataset.ppNotes?null:b.dataset.ppNotes; ppRender(); });
+  on('[data-pp-tell]',async b=>{ const a=PP.appr.find(x=>x.id===b.dataset.ppTell); if(!a) return; const r=PP.r;
+    const msg="You're Lockup Sales \u2014 read lockup-sales/brief.md, then the last Ledger lines for card "+r.id+" ("+(r.f[F.title]||'')+").\n\nI pressed Start on \u201c"+selName(a.f[AP.kind])+"\u201d for this painting on the pin page (Approaches row "+a.id+"). Choose the people for it, write the messages into the Queue, fill in the approach's Result and Notes, and tell me in a few lines what you found and what is now waiting for me to send.";
+    let copied=false; try{ await navigator.clipboard.writeText(msg); copied=true; }catch(e){}
+    const n=$('ppTell-'+a.id); if(n) n.textContent=copied?'Copied. Opening AOTH HQ \u2014 open the Lockup Sales chat, tap the message box, paste, send.':'Could not copy on this device \u2014 open the Lockup Sales chat and say which painting and which approach.';
+    setTimeout(()=>{ window.open(HQ_URL,'_blank'); },copied?700:0); });
   on('[data-pp-tick]',b=>ppTick(b.dataset.ppId,b.dataset.ppTick));
   on('[data-pp-send]',b=>{ const id=b.dataset.ppSend; PP.pending={qid:id,at:Date.now()}; setTimeout(()=>{ if(PP&&!PP.ui[id]){ PP.ui[id]='out'; ppRender(); } },400); });   // no preventDefault: the link itself opens Mail / WhatsApp
   on('[data-pp-copy]',async b=>{ const id=b.dataset.ppCopy; const q=PP.queue.find(x=>x.id===id); let ok=false; try{ await navigator.clipboard.writeText(String(q.f[QU.words]||'')); ok=true; }catch(e){}
@@ -246,7 +255,7 @@ async function ppStart(kind){
     await ppPost(LEDGER,{[LG.entry]:'Tony · started “'+kind+'” for '+title+' from the pin page (FOR LOCKUP SALES)',[LG.date]:ppIso(),[LG.who]:'Tony',[LG.painting]:[r.id],
       [LG.done]:'Start tapped under Try next on the Window’s pin page. Approaches row '+rec.id+' created, Live, with no people and no messages. Nothing was sent.',
       [LG.next]:'Lockup Sales: choose the people for this approach and write its queue (messages, why now, due dates).'});
-    toast('Started — Lockup Sales will line up the messages');
+    toast('Started \u2014 see the note under Tried so far',3500); setTimeout(()=>{ try{ $('pinPage').querySelector('[data-pp-tell="'+rec.id+'"]').scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} },150);
   }catch(e){ pp.startErr='Not started: '+plain(e); }
   pp.starting=false; if(PP===pp) ppRender();
 }
@@ -254,7 +263,7 @@ async function ppStart(kind){
 // called by openLog once the page is on screen
 async function pinPageOpen(r){
   if(PP&&PP.r!==r) ppSettleAll(PP);
-  const my=++ppSeq; const pp={r,appr:[],queue:[],people:{},ui:{},undo:{},err:{},open:null,walk:false,walkAt:null,startAsk:null,startErr:'',loading:true,fail:''};
+  const my=++ppSeq; const pp={r,appr:[],queue:[],people:{},ui:{},undo:{},err:{},open:null,notesOpen:null,walk:false,walkAt:null,startAsk:null,startErr:'',loading:true,fail:''};
   PP=pp; ppRender();
   try{ if(!K.at) throw new Error('No spine key on this device yet — tap ⚙︎');
     const card=await ppAt('GET',TBL+'/'+r.id+'?returnFieldsByFieldId=true'); const ids=ppIds((card.fields||{})[F.appr]); r.f[F.appr]=ids;
