@@ -33,7 +33,7 @@ function drawMap(){
     if(unplaced.length) drawer.innerHTML=`<button class="drow" id="unplacedBtn"><span>${unplaced.length} pinned but not yet on a region</span><span class="n">›</span></button>`,
       $('unplacedBtn').onclick=()=>openSheet({kind:'unplaced'});
   } else if(MODE==='log'){
-    const withJob=SPINE.filter(hasJob); const pinned=withJob.filter(hasPin); const unpinned=withJob.filter(r=>!hasPin(r));
+    const withJob=SPINE.filter(r=>hasJob(r)||hasAppr(r)); const pinned=withJob.filter(hasPin); const unpinned=withJob.filter(r=>!hasPin(r));
     pinned.forEach(r=>pin(+r.f[F.lat],+r.f[F.lng],r.f[F.title]||'(untitled)','',' log',()=>openLog(r)));
     const rows=[]; const fresh=SPINE.filter(r=>!gone(r)&&r.created&&Date.now()-Date.parse(r.created)<3*86400000).length;
     rows.push(`<button class="drow" id="jotBtn"><span>Notes on new cards</span><span class="n">${fresh} in 3 days ›</span></button>`);
@@ -287,6 +287,7 @@ function openLog(r){
   if(img) h+='<div class="lpic"><img src="'+esc(img)+'" alt=""></div>';
   h+='<div class="lmeta">'+[esc(regionOf(r)||''),esc(size),esc(price),now?('now at '+esc(now)):'',hasPin(r)?('easel at '+(+f[F.lat]).toFixed(5)+', '+(+f[F.lng]).toFixed(5)):'no easel pin'].filter(Boolean).join(' · ')+'</div>';
   if(pre&&pre.lines.some(l=>l.trim())) h+='<div class="lmeta">'+blocksHtml(mdBlocks(pre.lines))+'</div>';
+  h+='<div id="pinPage"></div>';   // the pin page (window/d.js) fills this: counts, tried so far, ready to send, try next
   const by=k=>secs.filter(s=>s.key===k);
   const panel=(cls,title,inner)=>'<section class="lpanel '+cls+'"><h2>'+esc(title)+'</h2>'+inner+'</section>';
   const best=by('best')[0]; h+=panel('best','Best bet',best?blocksHtml(mdBlocks(best.lines)):'<p class="note">Not written yet.</p>');
@@ -297,7 +298,7 @@ function openLog(r){
   const j=by('jobs')[0]; h+=panel('jobs','Jobs outstanding',(j?blocksHtml(mdBlocks(j.lines),{markNext:true}):'<p class="note">None.</p>')+'<div style="margin-top:12px"><button class="btn sec sm" id="lUpdate">Update this list with Lockup Sales</button></div><div class="note" id="lUpdateNote"></div>');
   const id=by('ideas')[0]; h+=panel('ideas','Ideas to pursue',id?blocksHtml(mdBlocks(id.lines)):'<p class="note">None yet.</p>');
   by('other').forEach(s=>{ h+=panel('other',s.title,blocksHtml(mdBlocks(s.lines))); });
-  h+='<div class="note" style="margin:16px 0">This page is the record. The chasing happens in the Lockup Sales chat, which writes it. Tap the picture to open the card.</div>';
+  h+='<div class="note" style="margin:16px 0">Lockup Sales writes the messages and the results; this page is where you read them and send. Tap the picture to open the card.</div>';
   $('lTitle').textContent=f[F.title]||'Log'; $('lSub').textContent=f[F.slug]||''; $('lMain').innerHTML=h;
   $('lMain').querySelectorAll('.shots img').forEach(im=>im.onclick=()=>{ $('lbImg').src=im.dataset.full; $('lightbox').classList.add('open'); });
   const pic=$('lMain').querySelector('.lpic img'); if(pic) pic.onclick=()=>openCard(r);
@@ -309,4 +310,5 @@ function openLog(r){
     $('lUpdateNote').textContent=copied?'Copied. Opening AOTH HQ \u2014 tap the message box, paste, send.':'Could not copy on this device \u2014 open AOTH HQ and tell Lockup Sales which painting.';
     setTimeout(()=>{ window.open(HQ_URL,'_blank'); },copied?600:0); };
   $('log').classList.add('open'); try{window.scrollTo(0,0);}catch(e){}
+  try{ pinPageOpen(r); }catch(e){}   // never lets the pin page break the log
 }
