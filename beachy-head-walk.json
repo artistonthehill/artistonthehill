@@ -1,7 +1,7 @@
 {
   "t": "Beachy Walk",
   "s": "80x30",
-  "p": "2760",
+  "p": "3250",
   "v": true,
   "f": true,
   "d": "",
@@ -9,6 +9,6 @@
   "w": true,
   "m": 115,
   "pr": true,
-  "updated": "2026-10-22",
+  "updated": "2026-12-01",
   "i": "images/beachy-head-walk.jpg"
 }
