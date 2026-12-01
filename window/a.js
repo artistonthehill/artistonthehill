@@ -21,8 +21,8 @@ const KINDS=['Storage','Gallery','Venue','Collector','Home','Tony'];
 const READ_FIELDS=[F.title,F.slug,F.stage,F.priceDisp,F.price,F.size,F.collection,F.lat,F.lng,F.sold,F.publish,F.img,F.thumb,F.loc,F.notes,F.painted,F.region,F.nowAt,F.interest,F.invoices,F.plans,F.dispatch,F.framed,F.frame,F.depth,F.sellsWith,F.want,F.job,F.shots,F.appr];
 const SIZES=['A4','A3','80×30','60×42','80×60','42×30','A2','Custom'];
 const A={A4:'A4 (21×30cm)',A3:'A3 (30×42cm)',A2:'A2 (42×60cm)'};
-const PRICES=['850','1320','2760','3600','5040','6480','Custom'];
-const PRICE_FOR={A3:'1320','80×30':'2760'};            // the Decisions price table; others wait for Tony
+const PRICES=['1000','1550','3250','4200','5950','7600','Custom'];            // the 1 Dec 2026 grid (lockup-sales/price-list.md)
+const PRICE_FOR={A4:'1000',A3:'1550','80×30':'3250','60×42':'4200',A2:'4200','80×60':'5950','42×30':'1550'};            // the Decisions price table; others wait for Tony
 const MEDIA=['Oil on board','Oil on canvas','Oil on paper'];
 const WEB_PX=1600, WEB_Q=0.8, THUMB_PX=240, THUMB_Q=0.7;
 
