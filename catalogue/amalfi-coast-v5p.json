@@ -1,0 +1,77 @@
+{
+ "t": "The Amalfi Coast",
+ "updated": "2026-12-01",
+ "n": "The Amalfi Coast paintings that are still with me, with Positano first. Tap any picture for a closer look.",
+ "paintings": [
+  {
+   "t": "Positano",
+   "loc": "Positano, Amalfi Coast",
+   "s": "60×42cm · Oil on canvas",
+   "p": "4200",
+   "room": "amalfi-positano",
+   "img": "images/catalogue/amalfi-positano.jpg",
+   "w": 1200,
+   "h": 842
+  },
+  {
+   "t": "Positano Quay",
+   "loc": "Positano, Amalfi Coast",
+   "s": "42×30cm · TOAT Sketch",
+   "p": "1550",
+   "room": "amalfi-positano-quay",
+   "img": "images/catalogue/amalfi-positano-quay.jpg",
+   "w": 1200,
+   "h": 934
+  },
+  {
+   "t": "Capri Arch",
+   "loc": "Capri",
+   "s": "42×30cm · TOAT Sketch",
+   "p": "1550",
+   "room": "amalfi-capri-arch",
+   "img": "images/catalogue/amalfi-capri-arch.jpg",
+   "w": 1200,
+   "h": 900
+  },
+  {
+   "t": "Amalfi Vista",
+   "loc": "Amalfi Coast",
+   "s": "60×42cm · Oil on canvas",
+   "p": "4200",
+   "room": "amalfi-vista",
+   "img": "images/catalogue/amalfi-vista.jpg",
+   "w": 1200,
+   "h": 845
+  },
+  {
+   "t": "Amalfi Sun",
+   "loc": "Amalfi Coast",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "amalfi-sun-aqd",
+   "img": "images/catalogue/amalfi-sun-aqd.jpg",
+   "w": 1200,
+   "h": 837
+  },
+  {
+   "t": "Amalfi Cliffs Sunset",
+   "loc": "Amalfi Coast",
+   "s": "42×30cm · TOAT Sketch",
+   "p": "1550",
+   "room": "amalfi-cliffs-sunset",
+   "img": "images/catalogue/amalfi-cliffs-sunset.jpg",
+   "w": 1200,
+   "h": 836
+  },
+  {
+   "t": "Blood, Slate and Tears",
+   "loc": "Amalfi Coast",
+   "s": "60×42cm · Oil on canvas",
+   "p": "4200",
+   "room": "amalfi-blood-slate-tears",
+   "img": "images/catalogue/amalfi-blood-slate-tears.jpg",
+   "w": 1200,
+   "h": 853
+  }
+ ]
+}
