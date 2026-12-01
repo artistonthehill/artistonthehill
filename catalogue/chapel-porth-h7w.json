@@ -1,0 +1,47 @@
+{
+ "t": "Chapel Porth",
+ "updated": "2026-12-01",
+ "n": "The Chapel Porth paintings that are still with me. Tap any picture for a closer look.",
+ "paintings": [
+  {
+   "t": "Chapel Porth High Water",
+   "loc": "Chapel Porth, St Agnes",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "chapel-porth-high-water-3k0",
+   "img": "images/catalogue/chapel-porth-high-water-3k0.jpg",
+   "w": 1200,
+   "h": 849
+  },
+  {
+   "t": "Chapel Porth Beach",
+   "loc": "Chapel Porth, St Agnes",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "chapel-porth-beach",
+   "img": "images/catalogue/chapel-porth-beach.jpg",
+   "w": 1200,
+   "h": 442
+  },
+  {
+   "t": "Chapel Porth Engines",
+   "loc": "Chapel Porth, St Agnes",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "mine",
+   "img": "images/catalogue/mine.jpg",
+   "w": 1200,
+   "h": 457
+  },
+  {
+   "t": "Chapel Porth",
+   "loc": "Chapel Porth, St Agnes",
+   "s": "60×30cm · Oil on board",
+   "p": "2400",
+   "room": "chapel-porth",
+   "img": "images/catalogue/chapel-porth.jpg",
+   "w": 1200,
+   "h": 579
+  }
+ ]
+}
