@@ -1,6 +1,6 @@
 {
  "t": "The Boat Race",
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "s": "A2 (42×60cm) · Oil on board",
  "p": "4200",
  "v": true,
@@ -9,5 +9,9 @@
  "sold": false,
  "w": true,
  "pr": false,
- "i": "images/the-boat-race-qnj.jpg"
+ "i": "images/the-boat-race-qnj.jpg",
+ "fig": {
+  "BOAT-CIVIC": "£3,500 + £700 VAT",
+  "BOAT-EMMA": "£3,500 + £700 VAT"
+ }
 }
