@@ -34,11 +34,12 @@ function drawMap(){
       $('unplacedBtn').onclick=()=>openSheet({kind:'unplaced'});
   } else if(MODE==='log'){
     const withJob=SPINE.filter(r=>hasJob(r)||hasAppr(r)); const pinned=withJob.filter(hasPin); const unpinned=withJob.filter(r=>!hasPin(r));
-    pinned.forEach(r=>pin(+r.f[F.lat],+r.f[F.lng],r.f[F.title]||'(untitled)','',' log',()=>openLog(r)));
-    const rows=[]; const fresh=SPINE.filter(r=>!gone(r)&&r.created&&Date.now()-Date.parse(r.created)<3*86400000).length;
+    actForMap();   // window/e.js: colours by today's tripwire looks; the map redraws once when they arrive
+    pinned.forEach(r=>{ const sh=actShade(r); pin(+r.f[F.lat],+r.f[F.lng],r.f[F.title]||'(untitled)',sh<0?'':actCount(r),' log'+(sh<0?'':' act'+sh),()=>openLog(r)); });
+    const rows=[actLegendHtml()]; const fresh=SPINE.filter(r=>!gone(r)&&r.created&&Date.now()-Date.parse(r.created)<3*86400000).length;
     rows.push(`<button class="drow" id="jotBtn"><span>Notes on new cards</span><span class="n">${fresh} in 3 days ›</span></button>`);
     if(!withJob.length) rows.push('<div class="note">No job sheets yet. Lockup Sales writes one onto a card and it appears here, pinned where the easel stood.</div>');
-    unpinned.forEach(r=>rows.push(`<button class="drow" data-log="${r.id}"><span>${esc(r.f[F.title]||'(untitled)')}</span><span class="n"><em>no pin</em> ›</span></button>`));
+    unpinned.slice().sort((x,y)=>actShade(y)-actShade(x)).forEach(r=>{ const sh=actShade(r); rows.push(`<button class="drow" data-log="${r.id}"><span>${sh<0?'':'<i class="act-dot act'+sh+'"></i>'}${esc(r.f[F.title]||'(untitled)')}</span><span class="n">${actCount(r)?actCount(r)+' today · ':''}<em>no pin</em> ›</span></button>`); });
     drawer.innerHTML=rows.join('');
     drawer.querySelectorAll('[data-log]').forEach(b=>b.onclick=()=>{ const r=SPINE.find(x=>x.id===b.dataset.log); if(r) openLog(r); });
     $('jotBtn').onclick=()=>openSheet({kind:'jot',days:3,all:false});
@@ -287,6 +288,7 @@ function openLog(r){
   if(img) h+='<div class="lpic"><img src="'+esc(img)+'" alt=""></div>';
   h+='<div class="lmeta">'+[esc(regionOf(r)||''),esc(size),esc(price),now?('now at '+esc(now)):'',hasPin(r)?('easel at '+(+f[F.lat]).toFixed(5)+', '+(+f[F.lng]).toFixed(5)):'no easel pin'].filter(Boolean).join(' · ')+'</div>';
   if(pre&&pre.lines.some(l=>l.trim())) h+='<div class="lmeta">'+blocksHtml(mdBlocks(pre.lines))+'</div>';
+  h+='<div id="actBox"></div>';    // who has been looking (window/e.js)
   h+='<div id="pinPage"></div>';   // the pin page (window/d.js) fills this: counts, tried so far, ready to send, try next
   const by=k=>secs.filter(s=>s.key===k);
   const panel=(cls,title,inner)=>'<section class="lpanel '+cls+'"><h2>'+esc(title)+'</h2>'+inner+'</section>';
@@ -310,5 +312,6 @@ function openLog(r){
     $('lUpdateNote').textContent=copied?'Copied. Opening AOTH HQ \u2014 tap the message box, paste, send.':'Could not copy on this device \u2014 open AOTH HQ and tell Lockup Sales which painting.';
     setTimeout(()=>{ window.open(HQ_URL,'_blank'); },copied?600:0); };
   $('log').classList.add('open'); try{window.scrollTo(0,0);}catch(e){}
+  try{ actOpen(r); }catch(e){}
   try{ pinPageOpen(r); }catch(e){}   // never lets the pin page break the log
 }
