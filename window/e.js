@@ -7,6 +7,7 @@
 
 const BEACONS='tblDv0zKe7mDb3JZd';
 const BC={event:'fldeb9jF7KtgebKqJ',painting:'fldGXyqvMkGIyqnJs',code:'fldqQb8210gEQDt15',region:'fldVY7tzj3B2aQrZl',ip:'fldt0D1hhXVBtvPoi',isp:'fldl4DAtjBosjhE8U',device:'fldLQxMzlUP7cYNIF',when:'fldurNfOinGksXibq'};
+const NUDGE={due:'fldJSZFsimcVW0NPE',msg:'fldAeRqNIKLl5AwFc',sent:'fldBfiZsqW0m57w9o'};
 const ACT_DAYS=7, ACT_FRESH_MS=5*60000, SITTING_MS=20*60000;
 const ACT_SHADES=[
   {c:'#2b5f9e',t:'#fff',label:'Nobody in the last week'},
@@ -100,8 +101,8 @@ async function actNames(codes){
   const need=codes.filter(c=>c&&!(c in ACT.names)); if(!need.length) return;
   need.forEach(c=>{ ACT.names[c]=null; });
   for(let i=0;i<need.length;i+=15){ const part=need.slice(i,i+15);
-    const j=await at('GET',INTEREST+'?returnFieldsByFieldId=true&pageSize=100&fields%5B%5D='+IN.code+'&fields%5B%5D='+IN.contact+'&fields%5B%5D='+IN.gently+'&fields%5B%5D='+IN.no+'&fields%5B%5D='+IN.replied+'&fields%5B%5D='+IN.touches+'&filterByFormula='+encodeURIComponent('OR('+part.map(c=>"{Code}='"+c.replace(/'/g,"\\'")+"'").join(',')+')'));
-    j.records.forEach(x=>{ const f=x.fields||{}; ACT.names[f[IN.code]]={first:ppFirst({f}),gently:!!f[IN.gently],no:!!f[IN.no],replied:!!f[IN.replied],touches:+f[IN.touches]||0}; }); }
+    const j=await at('GET',INTEREST+'?returnFieldsByFieldId=true&pageSize=100&fields%5B%5D='+IN.code+'&fields%5B%5D='+IN.contact+'&fields%5B%5D='+IN.gently+'&fields%5B%5D='+IN.no+'&fields%5B%5D='+IN.replied+'&fields%5B%5D='+IN.touches+'&fields%5B%5D='+IN.channel+'&fields%5B%5D='+NUDGE.due+'&fields%5B%5D='+NUDGE.msg+'&filterByFormula='+encodeURIComponent('OR('+part.map(c=>"{Code}='"+c.replace(/'/g,"\\'")+"'").join(',')+')'));
+    j.records.forEach(x=>{ const f=x.fields||{}; ACT.names[f[IN.code]]={id:x.id,first:ppFirst({f}),gently:!!f[IN.gently],no:!!f[IN.no],replied:!!f[IN.replied],touches:+f[IN.touches]||0,channel:String(f[IN.channel]||''),nudge:f[NUDGE.due]?String(f[NUDGE.msg]||'').trim():''}; }); }
 }
 function actSummaryHtml(r){
   const c=actOf(r); const shade=c?c.shade:0; const s=ACT_SHADES[shade];
@@ -125,7 +126,8 @@ function actSummaryHtml(r){
     else if(back.length) adv=list(back)+(back.length===1?' has':' have')+' come back to it — worth a word.';
     else if(once.length) adv=list(once)+' looked once today. Nothing to chase yet.';
     else if(anon.length) adv='Nobody you can write to: the looks are unnamed. If it stays busy, the place they come from is the clue for a post.';
-    if(adv) h+='<div class="act-adv">'+adv+'</div>'; }
+    if(adv) h+='<div class="act-adv">'+adv+'</div>';
+    hot.concat(back).slice(0,5).forEach(p=>{ h+=actLineHtml(r,p,!!p.tapped); }); }
   const earlier=ps.filter(p=>!p.today); const eNamed=earlier.filter(p=>p.code);
   h+='<p class="note" style="margin-top:10px">'+(c.yestPeople?c.yestPeople+' yesterday · ':'')+c.weekPeople+' in the last seven days'+(eNamed.length?' — earlier this week: '+esc(eNamed.slice(0,8).map(nm).join(', '))+(eNamed.length>8?' and others':''):'')+'.</p>';
   if(c.ownToday) h+='<p class="note">'+c.ownToday+' today matched your own phone (Vodafone, placed London) and are not counted.</p>';
@@ -134,10 +136,91 @@ function actSummaryHtml(r){
 }
 let actOpenSeq=0;
 async function actOpen(r){
-  const el=$('actBox'); if(!el) return; const my=++actOpenSeq;
+  const el=$('actBox'); if(!el) return; const my=++actOpenSeq; actCur=r;
   el.innerHTML='<div class="note"><span class="spin"></span> Reading who has been looking…</div>';
   try{ await actEnsure(); if(!ACT) throw new Error(actErr||'no data');
     const c=actOf(r); if(c) await actNames(Object.values(c.people).map(p=>p.code).filter(Boolean));
-    if(my===actOpenSeq&&$('actBox')) $('actBox').innerHTML=actSummaryHtml(r);
+    if(my===actOpenSeq&&$('actBox')){ $('actBox').innerHTML=actSummaryHtml(r); actBind(r); }
   }catch(e){ if(my===actOpenSeq&&$('actBox')) $('actBox').innerHTML='<div class="note warn">Couldn’t read the activity just now ('+esc(plain(e))+'). The rest of the page is unaffected.</div>'; }
 }
+
+// ---- a ready one-liner beside "worth a word" (2 Dec 2026). The words are, in order: a message Lockup Sales has already
+// ---- queued for this person on this painting (the button jumps to it); the nudge the Beacons clerk or Desk wrote on their
+// ---- row; otherwise one plain house line. Never a price, never a hint that anyone was seen looking. Tony reads it, taps,
+// ---- and the app named on the button opens with the words typed. Coming back records it, with a minute to undo.
+const ACT_SENDS={};            // key card|code -> {ui, undo, err, when}
+let actCur=null, actPending=null;
+function actHouseLine(first,title,tapped){ const t=title||'the painting';
+  return tapped?'Hello '+first+', thank you for getting in touch about '+t+'. Happy to answer anything you would like to know. Tony'
+               :'Hello '+first+', '+t+' is still with me if you would like a closer look. No hurry at all. Tony'; }
+function actLine(r,p,tapped){
+  const n=ACT.names[p.code]; if(!n||!n.id) return null; const title=r.f[F.title]||'';
+  const queued=(typeof PP!=='undefined'&&PP&&PP.r===r&&!PP.loading)?ppSplit().ready.find(q=>(PP.ui[q.id]||'ready')==='ready'&&ppIds(q.f[QU.person])[0]===n.id):null;
+  if(queued) return {queued:queued.id,first:n.first};
+  const words=n.nudge||actHouseLine(n.first,title,tapped); const src=n.nudge?'nudge':'house';
+  const person={f:{[IN.channel]:n.channel}}; const email=ppEmail(person), phone=ppPhone(person); const fb=/messenger|facebook/i.test(n.channel), ig=/instagram/i.test(n.channel);
+  const o={words,src,first:n.first,n};
+  if(phone&&(!email||/whatsapp/i.test(n.channel))){ o.app='WhatsApp'; o.href='https://wa.me/'+phone+'?text='+encodeURIComponent(words); o.blank=true; }
+  else if(email){ o.app='Mail'; o.href='mailto:'+email+'?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(words.replace(/\r?\n/g,'\r\n')); }
+  else if(phone){ o.app='WhatsApp'; o.href='https://wa.me/'+phone+'?text='+encodeURIComponent(words); o.blank=true; }
+  else if(fb||ig){ o.app=fb?'Messenger':'Instagram'; o.copy=true; }
+  else o.none=true;
+  return o;
+}
+function actLineHtml(r,p,tapped){
+  const l=actLine(r,p,tapped); if(!l) return ''; const key=r.id+'|'+p.code; const s=ACT_SENDS[key]||{ui:'ready'};
+  if(l.queued) return '<div class="act-line"><div class="note">'+esc(l.first)+' already has a message waiting, written by Lockup Sales.</div><div class="pp-row"><button class="btn sec" data-act-jump="'+l.queued+'">Show '+esc(l.first)+'’s message ↓</button></div></div>';
+  const left=s.undo?Math.max(0,Math.ceil((s.undo.until-Date.now())/1000)):0;
+  let h='<div class="act-line"><div class="act-to"><b>'+esc(l.first)+'</b><span class="pp-tag">'+(l.none?'no address on file':esc(l.app))+'</span></div><div class="pp-words">'+esc(l.words)+'</div>'+
+    '<div class="note">'+(l.src==='nudge'?'Written for '+esc(l.first)+' by the office.':'A standard line — change it in '+esc(l.app||'the app')+' before you send if it isn’t right for '+esc(l.first)+'.')+' Written to '+l.n.touches+(l.n.touches===1?' time':' times')+' so far.</div>';
+  if(s.err) h+='<div class="note bad">'+esc(s.err)+'</div>';
+  if(l.none) h+='<div class="note warn">Nothing to open: there is no number or address on '+esc(l.first)+'’s row.</div>';
+  else if(s.ui==='ready') h+='<div class="pp-row">'+(l.copy?'<button class="btn" data-act-copy="'+esc(p.code)+'">Copy for '+esc(l.app)+' — then paste it there</button>':'<a class="btn" href="'+esc(l.href)+'"'+(l.blank?' target="_blank" rel="noopener"':'')+' data-act-send="'+esc(p.code)+'">Send to '+esc(l.first)+' — opens '+esc(l.app)+'</a>')+'</div>';
+  else if(s.ui==='out') h+='<div class="pp-strip">'+(l.copy?'Copied. Paste it into '+esc(l.app)+' and send.':esc(l.app)+' should have opened with the words typed. Send it there, then come back.')+'<div class="pp-row"><button class="btn" data-act-went="'+esc(p.code)+'">It went</button><button class="btn sec" data-act-not="'+esc(p.code)+'">It didn’t go</button></div></div>';
+  else if(s.ui==='saving') h+='<div class="pp-strip"><span class="spin"></span> Recording…</div>';
+  else if(s.ui==='sent') h+='<div class="pp-strip ok">Sent — recorded'+(s.when?' '+actTime(s.when):'')+'.'+(s.undo?' <button class="btn sec sm" data-act-undo="'+esc(p.code)+'">Undo ('+left+'s)</button>':'')+'</div>';
+  return h+'</div>';
+}
+function actRefresh(){ const el=$('actBox'); if(!el||!actCur||!ACT) return; el.innerHTML=actSummaryHtml(actCur); actBind(actCur); }
+function actBind(r){
+  const el=$('actBox'); if(!el) return; const key=c=>r.id+'|'+c; const on=(sel,fn)=>el.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>fn(b)));
+  const person=c=>{ const card=actOf(r); return card?Object.values(card.people).find(p=>p.code===c):null; };
+  on('[data-act-jump]',b=>{ const t=$('ppm-'+b.dataset.actJump); if(t){ try{ t.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} } });
+  on('[data-act-send]',b=>{ const c=b.dataset.actSend; actPending={r,code:c,at:Date.now()}; setTimeout(()=>{ if(!ACT_SENDS[key(c)]){ ACT_SENDS[key(c)]={ui:'out'}; actRefresh(); } },400); });   // the link itself opens the app
+  on('[data-act-copy]',async b=>{ const c=b.dataset.actCopy; const p=person(c); const l=p&&actLine(r,p,!!p.tapped); const s=ACT_SENDS[key(c)]={ui:'out'}; try{ await navigator.clipboard.writeText(l.words); }catch(e){ s.err='Could not copy on this device — press and hold the words to copy them.'; } actRefresh(); });
+  on('[data-act-not]',b=>{ delete ACT_SENDS[key(b.dataset.actNot)]; actPending=null; actRefresh(); });
+  on('[data-act-went]',b=>actWent(r,b.dataset.actWent));
+  on('[data-act-undo]',b=>actUndo(r,b.dataset.actUndo));
+}
+async function actWent(r,code){
+  const key=r.id+'|'+code; const s=ACT_SENDS[key]=ACT_SENDS[key]||{ui:'out'}; if(s.ui==='saving'||s.ui==='sent') return;
+  const card=actOf(r); const p=card&&Object.values(card.people).find(x=>x.code===code); const l=p&&actLine(r,p,!!p.tapped); if(!l||!l.n) return;
+  if(actPending&&actPending.code===code) actPending=null; s.ui='saving'; s.err=''; actRefresh();
+  try{ const fresh=(await ppGet(INTEREST,[l.n.id],[IN.touches]))[0]; const prev=+(fresh&&fresh.f[IN.touches])||0; const when=new Date();
+    const fields={[IN.touches]:prev+1}; if(l.src==='nudge'){ fields[NUDGE.sent]=ppIso(when); fields[NUDGE.due]=false; }
+    await ppPatch(INTEREST,l.n.id,fields,true); l.n.touches=prev+1;
+    s.ui='sent'; s.when=when.getTime(); const snap={rid:r.id,title:r.f[F.title]||'',pid:l.n.id,first:l.first,code,app:l.app,words:l.words,src:l.src,n:prev+1,when};
+    s.undo={prev,until:Date.now()+UNDO_MS,snap}; s.undo.timer=setTimeout(()=>actSettle(key),UNDO_MS); s.undo.tick=setInterval(()=>{ if(ACT_SENDS[key]&&ACT_SENDS[key].undo) actRefresh(); },5000);
+  }catch(e){ s.ui='out'; s.err='Not recorded: '+plain(e)+' Tap “It went” again.'; }
+  actRefresh(); try{ if(typeof PP!=='undefined'&&PP&&PP.r===r&&PP.people[l.n.id]){ PP.people[l.n.id].f[IN.touches]=l.n.touches; ppRender(); } }catch(e){}
+}
+async function actSettle(key){
+  const s=ACT_SENDS[key]; const u=s&&s.undo; if(!u) return; clearTimeout(u.timer); clearInterval(u.tick); delete s.undo; const x=u.snap; const d=x.when;
+  const ch={WhatsApp:'WhatsApp',Mail:'Email',Messenger:'Facebook Messenger',Instagram:'Instagram'}[x.app]; const day=d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];
+  const jobs=[ppPost(LEDGER,{[LG.entry]:'Tony · sent a one-line note to '+x.first+' by '+(ch||x.app)+' from the activity panel · '+x.title,[LG.date]:ppIso(d),[LG.who]:'Tony',[LG.painting]:[x.rid],
+    [LG.done]:'Sent from the Window’s activity panel at '+actTime(d.getTime())+' after '+x.first+' ('+x.code+') showed on the tripwires. Words ('+(x.src==='nudge'?'the nudge written on the row':'the standard house line')+'): “'+x.words+'” Touches on '+x.code+' now '+x.n+'. The page records the tap; it cannot see that the message left the phone, or whether Tony changed the words in '+x.app+'.',
+    [LG.next]:'Lockup Sales: watch for a reply from '+x.first+'.'},true)];
+  if(ch) jobs.push(ppPost(TOUCHES,{[TC.name]:day+' · '+ch+' · '+x.first,[TC.date]:ppIso(d),[TC.person]:[x.pid],[TC.channel]:ch,[TC.dir]:'Out',[TC.gist]:'One-line note from the activity panel: '+x.words.slice(0,240),[TC.painting]:[x.rid],[TC.by]:'Tony'},true));
+  try{ await Promise.all(jobs); }catch(e){ s.err='Sent is recorded, but the Ledger line did not save ('+plain(e)+').'; }
+  if(document.visibilityState!=='hidden') actRefresh();
+}
+async function actUndo(r,code){
+  const key=r.id+'|'+code; const s=ACT_SENDS[key]; const u=s&&s.undo; if(!u) return; clearTimeout(u.timer); clearInterval(u.tick); delete s.undo; s.ui='saving'; actRefresh();
+  try{ const fields={[IN.touches]:u.prev}; if(u.snap.src==='nudge'){ fields[NUDGE.sent]=null; fields[NUDGE.due]=true; } await ppPatch(INTEREST,u.snap.pid,fields); const n=ACT.names[code]; if(n) n.touches=u.prev; delete ACT_SENDS[key]; toast('Undone'); }
+  catch(e){ s.ui='sent'; s.err='Could not undo: '+plain(e); }
+  actRefresh();
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden'){ Object.keys(ACT_SENDS).forEach(k=>{ if(ACT_SENDS[k].undo) actSettle(k); }); return; }
+  const pd=actPending; if(pd&&Date.now()-pd.at>1500){ const k=pd.r.id+'|'+pd.code; if(!ACT_SENDS[k]) ACT_SENDS[k]={ui:'out'}; if(ACT_SENDS[k].ui==='out') actWent(pd.r,pd.code); } });
+window.addEventListener('pagehide',()=>{ Object.keys(ACT_SENDS).forEach(k=>{ if(ACT_SENDS[k].undo) actSettle(k); }); });

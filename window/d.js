@@ -272,7 +272,7 @@ async function pinPageOpen(r){
     const pids=[]; pp.appr.forEach(a=>ppIds(a.f[AP.people]).forEach(id=>pids.push(id))); pp.queue.forEach(q=>ppIds(q.f[QU.person]).forEach(id=>pids.push(id)));
     (await ppGet(INTEREST,pids,IN_FIELDS)).forEach(p=>{ pp.people[p.id]=p; });
   }catch(e){ pp.fail=plain(e); }
-  pp.loading=false; if(my===ppSeq&&PP===pp) ppRender();
+  pp.loading=false; if(my===ppSeq&&PP===pp){ ppRender(); try{ actRefresh(); }catch(e){} }
 }
 // coming back from Mail or WhatsApp counts as sent (with a minute to undo); leaving the page settles what is waiting
 document.addEventListener('visibilitychange',()=>{ if(!PP) return;
