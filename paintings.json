@@ -120,11 +120,12 @@
   "id": "chapel-porth-beach",
   "title": "Chapel Porth Beach",
   "img": "images/chapel-porth-beach.jpg",
-  "price": "£3,250",
+  "price": "Sold",
   "size": "80×30cm · Oil on board",
   "lat": 50.301066,
   "lng": -5.236108,
-  "collection": "uk"
+  "collection": "uk",
+  "sold": true
  },
  {
   "id": "noss-mayo-6yy",

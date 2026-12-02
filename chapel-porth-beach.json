@@ -1,12 +1,12 @@
 {
  "t": "Chapel Porth Beach",
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "s": "80×30cm · Oil on board",
  "p": "3250",
  "v": true,
  "f": true,
  "d": "crate",
- "sold": false,
+ "sold": true,
  "w": true,
  "pr": false,
  "i": "images/chapel-porth-beach.jpg"

@@ -1,6 +1,6 @@
 {
  "t": "Chapel Porth",
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "n": "The Chapel Porth paintings that are still with me. Tap any picture for a closer look.",
  "paintings": [
   {
@@ -12,16 +12,6 @@
    "img": "images/catalogue/chapel-porth-high-water-3k0.jpg",
    "w": 1200,
    "h": 849
-  },
-  {
-   "t": "Chapel Porth Beach",
-   "loc": "Chapel Porth, St Agnes",
-   "s": "80×30cm · Oil on board",
-   "p": "3250",
-   "room": "chapel-porth-beach",
-   "img": "images/catalogue/chapel-porth-beach.jpg",
-   "w": 1200,
-   "h": 442
   },
   {
    "t": "Chapel Porth Engines",
