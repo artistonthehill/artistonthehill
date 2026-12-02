@@ -1,0 +1,177 @@
+{
+ "t": "The Ionian",
+ "updated": "2026-12-02",
+ "n": "The Ionian paintings that are still with me, with Sivota first. Tap any picture for a closer look.",
+ "paintings": [
+  {
+   "t": "Vibes Sivota",
+   "loc": "The Ionian, Greece",
+   "s": "60×42cm · Oil on board",
+   "p": "4200",
+   "room": "vibes-sivota",
+   "img": "images/catalogue/vibes-sivota.jpg",
+   "w": 1200,
+   "h": 849
+  },
+  {
+   "t": "Spilia Sparkle",
+   "loc": "The Ionian, Greece",
+   "s": "60×42cm · Oil on board",
+   "p": "4200",
+   "room": "spilia-sparkle",
+   "img": "images/catalogue/spilia-sparkle.jpg",
+   "w": 1200,
+   "h": 848
+  },
+  {
+   "t": "Vathi Karnagio Saturday",
+   "loc": "The Ionian, Greece",
+   "s": "60×42cm · Oil on board",
+   "p": "4200",
+   "room": "vathi-karnagio-saturday",
+   "img": "images/catalogue/vathi-karnagio-saturday.jpg",
+   "w": 1200,
+   "h": 848
+  },
+  {
+   "t": "Fiskardo",
+   "loc": "The Ionian, Greece",
+   "s": "42×30cm · Oil on board",
+   "p": "1550",
+   "room": "fiskardo-j63",
+   "img": "images/catalogue/fiskardo-j63.jpg",
+   "w": 1200,
+   "h": 847
+  },
+  {
+   "t": "Kioni",
+   "loc": "The Ionian, Greece",
+   "s": "42×30cm · Oil on board",
+   "p": "1550",
+   "room": "kioni",
+   "img": "images/catalogue/kioni.jpg",
+   "w": 1200,
+   "h": 862
+  },
+  {
+   "t": "Sivota Olive Press (Liotrivi)",
+   "loc": "The Ionian, Greece",
+   "s": "42×30cm · Oil on canvas",
+   "p": "1550",
+   "room": "sivota-olive-press",
+   "img": "images/catalogue/sivota-olive-press.jpg",
+   "w": 1200,
+   "h": 848
+  },
+  {
+   "t": "Liotrivi Sunday",
+   "loc": "The Ionian, Greece",
+   "s": "42×30cm · Oil on board",
+   "p": "1550",
+   "room": "liotrivi-sunday",
+   "img": "images/catalogue/liotrivi-sunday.jpg",
+   "w": 1200,
+   "h": 844
+  },
+  {
+   "t": "Sivota Sunrise",
+   "loc": "The Ionian, Greece",
+   "s": "42×30cm · Oil on canvas",
+   "p": "1550",
+   "room": "sivota-sunrise",
+   "img": "images/catalogue/sivota-sunrise.jpg",
+   "w": 1200,
+   "h": 843
+  },
+  {
+   "t": "Sivota harbour End",
+   "loc": "The Ionian, Greece",
+   "s": "42×30cm · Oil on board",
+   "p": "1550",
+   "room": "sivota-harbour-end-n5f",
+   "img": "images/catalogue/sivota-harbour-end-n5f.jpg",
+   "w": 1200,
+   "h": 847
+  },
+  {
+   "t": "Spilia Babis",
+   "loc": "The Ionian, Greece",
+   "s": "42×30cm · Oil on board",
+   "p": "1550",
+   "room": "spilia-babis",
+   "img": "images/catalogue/spilia-babis.jpg",
+   "w": 1200,
+   "h": 848
+  },
+  {
+   "t": "Spilia View, Meganissi",
+   "loc": "The Ionian, Greece",
+   "s": "42×30cm · Oil on canvas",
+   "p": "1550",
+   "room": "spilia-view-meganissi",
+   "img": "images/catalogue/spilia-view-meganissi.jpg",
+   "w": 1200,
+   "h": 840
+  },
+  {
+   "t": "Purdey and the Paddleboards",
+   "loc": "The Ionian, Greece",
+   "s": "42×30cm · Oil on board",
+   "p": "1550",
+   "room": "purdey-and-the-paddleboards",
+   "img": "images/catalogue/purdey-and-the-paddleboards.jpg",
+   "w": 1200,
+   "h": 844
+  },
+  {
+   "t": "Vathy",
+   "loc": "The Ionian, Greece",
+   "s": "42×30cm · Oil on canvas",
+   "p": "1550",
+   "room": "vathy",
+   "img": "images/catalogue/vathy.jpg",
+   "w": 1200,
+   "h": 850
+  },
+  {
+   "t": "Sea Monsters",
+   "loc": "The Ionian, Greece",
+   "s": "42×30cm · Oil on canvas",
+   "p": "1550",
+   "room": "sea-monsters",
+   "img": "images/catalogue/sea-monsters.jpg",
+   "w": 1200,
+   "h": 840
+  },
+  {
+   "t": "Rain Catchers",
+   "loc": "The Ionian, Greece",
+   "s": "42×30cm · Oil on board",
+   "p": "1550",
+   "room": "rain-catchers",
+   "img": "images/catalogue/rain-catchers.jpg",
+   "w": 1200,
+   "h": 851
+  },
+  {
+   "t": "Cleopatra Sunset",
+   "loc": "The Ionian, Greece",
+   "s": "42×30cm · Oil on canvas",
+   "p": "1550",
+   "room": "cleopatra-sunset",
+   "img": "images/catalogue/cleopatra-sunset.jpg",
+   "w": 1200,
+   "h": 852
+  },
+  {
+   "t": "Preveza",
+   "loc": "The Ionian, Greece",
+   "s": "42×30cm · Oil on board",
+   "p": "1550",
+   "room": "preveza-ao7",
+   "img": "images/catalogue/preveza-ao7.jpg",
+   "w": 1200,
+   "h": 839
+  }
+ ]
+}
