@@ -3,7 +3,7 @@
   "id": "ole-harry-swanage-m6l",
   "title": "Ole Harry (Swanage)",
   "img": "images/ole-harry-swanage-m6l.jpg",
-  "price": "£1,320",
+  "price": "£1,550",
   "size": "A3 (30×42cm) · Oil on board",
   "lat": 50.6410456,
   "lng": -1.9245071
@@ -129,11 +129,12 @@
   "id": "chapel-porth-beach",
   "title": "Chapel Porth Beach",
   "img": "images/chapel-porth-beach.jpg",
-  "price": "£3,250",
+  "price": "Sold",
   "size": "80×30cm · Oil on board",
   "lat": 50.301066,
   "lng": -5.236108,
-  "collection": "uk"
+  "collection": "uk",
+  "sold": true
  },
  {
   "id": "noss-mayo-6yy",
