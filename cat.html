@@ -63,7 +63,7 @@
     <div class="know">
       <h3>Good to know</h3>
       <p>Each price includes VAT, framing, delivery and a certificate of provenance.</p>
-      <p>Any of these can be paid for gradually through the Waiting Room: a monthly standing order from your own bank, with no interest and no credit check. The painting comes home with you, framed, once the first payment is in.</p>
+      <p id="c-wr">Any of these can be paid for gradually through the Waiting Room: a monthly standing order from your own bank, with no interest and no credit check. The painting comes home with you, framed, once the first payment is in.</p>
       <p>I am also available for commissions: a place that matters to you, a view from a window, a house, an occasion.</p>
       <a class="btn" id="c-msg">Message Tony</a>
       <p class="or" id="c-or" style="display:none">That opens WhatsApp. No WhatsApp, or nothing happened? <a id="c-txt" href="#">Send a text message instead</a>.</p>
@@ -116,6 +116,7 @@ function render(C){
   ping("opened");
   $("#c-title").textContent=C.t||"Paintings";
   $("#c-intro").textContent=C.n||"Tap any picture for a closer look.";
+  if(C.nw){ const wr=$("#c-wr"); if(wr) wr.style.display="none"; }
   const w=encodeURIComponent(who||"site");
   let h="";
   (C.paintings||[]).forEach(p=>{
