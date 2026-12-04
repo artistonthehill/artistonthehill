@@ -1,0 +1,307 @@
+{
+ "t": "Cornwall",
+ "updated": "2026-12-04",
+ "n": "The Cornwall paintings that are still with me, from Gillan Creek round to the north coast. Tap any picture for a closer look.",
+ "paintings": [
+  {
+   "t": "The Pontoon",
+   "loc": "Gillan Creek, Cornwall",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "the-pontoon",
+   "img": "images/catalogue/the-pontoon.jpg",
+   "w": 1200,
+   "h": 442
+  },
+  {
+   "t": "The Quay, St Anthony",
+   "loc": "Gillan Creek, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "the-quay-st-anthony-l3y",
+   "img": "images/catalogue/the-quay-st-anthony-l3y.jpg",
+   "w": 1200,
+   "h": 838
+  },
+  {
+   "t": "Pilots",
+   "loc": "Gillan Creek, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "pilots-rx7",
+   "img": "images/catalogue/pilots-rx7.jpg",
+   "w": 1200,
+   "h": 836
+  },
+  {
+   "t": "Creek Light",
+   "loc": "Gillan Creek, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "creek-light-odc",
+   "img": "images/catalogue/creek-light-odc.jpg",
+   "w": 1200,
+   "h": 850
+  },
+  {
+   "t": "Carr Crock",
+   "loc": "Gillan Creek, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "carr-crock-jfb",
+   "img": "images/catalogue/carr-crock-jfb.jpg",
+   "w": 1200,
+   "h": 841
+  },
+  {
+   "t": "Evening Moorings",
+   "loc": "Gillan Creek, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "stables-evening-moorings",
+   "img": "images/catalogue/stables-evening-moorings.jpg",
+   "w": 1200,
+   "h": 858
+  },
+  {
+   "t": "Low Water, Gillan Creek",
+   "loc": "Gillan Creek, Cornwall",
+   "s": "A4 (21×30cm) · Oil on board",
+   "p": "1000",
+   "room": "stables-low-tide-creek",
+   "img": "images/catalogue/stables-low-tide-creek.jpg",
+   "w": 1200,
+   "h": 868
+  },
+  {
+   "t": "Boat on the Shingle",
+   "loc": "Gillan Creek, Cornwall",
+   "s": "A4 (21×30cm) · Oil on board",
+   "p": "1000",
+   "room": "stables-boat-on-the-shingle",
+   "img": "images/catalogue/stables-boat-on-the-shingle.jpg",
+   "w": 1200,
+   "h": 893
+  },
+  {
+   "t": "Compositional Cows",
+   "loc": "Gillan Creek, Cornwall",
+   "s": "60×40cm · Oil on canvas",
+   "p": "3450",
+   "room": "compositional-cows",
+   "img": "images/catalogue/compositional-cows.jpg",
+   "w": 1200,
+   "h": 779
+  },
+  {
+   "t": "Halamana Evening",
+   "loc": "Gillan Creek, Cornwall",
+   "s": "97×68.5cm · Oil on canvas",
+   "p": "8200",
+   "room": "halamana-evening",
+   "img": "images/catalogue/halamana-evening.jpg",
+   "w": 1200,
+   "h": 848
+  },
+  {
+   "t": "Falmouth Quay",
+   "loc": "Falmouth, Cornwall",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "falmouth-quay-rum",
+   "img": "images/catalogue/falmouth-quay-rum.jpg",
+   "w": 1200,
+   "h": 441
+  },
+  {
+   "t": "Flushing Sailing Club",
+   "loc": "Flushing, Cornwall",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "flushing-sailing-club",
+   "img": "images/catalogue/flushing-sailing-club.jpg",
+   "w": 1200,
+   "h": 754
+  },
+  {
+   "t": "Mylor Summer",
+   "loc": "Mylor, Cornwall",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "mylor-summer-5nz",
+   "img": "images/catalogue/mylor-summer-5nz.jpg",
+   "w": 1200,
+   "h": 450
+  },
+  {
+   "t": "Mylor",
+   "loc": "Mylor, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "mylor-ewe",
+   "img": "images/catalogue/mylor-ewe.jpg",
+   "w": 1200,
+   "h": 841
+  },
+  {
+   "t": "Summer Beach St Mawes",
+   "loc": "St Mawes, Cornwall",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "summer-beach-st-mawes-f39",
+   "img": "images/catalogue/summer-beach-st-mawes-f39.jpg",
+   "w": 1200,
+   "h": 452
+  },
+  {
+   "t": "Portscatho",
+   "loc": "Portscatho, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "portscatho-lgr",
+   "img": "images/catalogue/portscatho-lgr.jpg",
+   "w": 1200,
+   "h": 852
+  },
+  {
+   "t": "St Anthony Head Lighthouse",
+   "loc": "St Anthony Head, Cornwall",
+   "s": "60×80cm",
+   "p": "5950",
+   "room": "st-anthony-head-lighthouse",
+   "img": "images/catalogue/st-anthony-head-lighthouse.jpg",
+   "w": 1200,
+   "h": 1579
+  },
+  {
+   "t": "Porthleven at rest",
+   "loc": "Porthleven, Cornwall",
+   "s": "50×40cm · Oil on board",
+   "p": "2800",
+   "room": "porthleven-at-rest-6wj",
+   "img": "images/catalogue/porthleven-at-rest-6wj.jpg",
+   "w": 1200,
+   "h": 952
+  },
+  {
+   "t": "Mont St Michael",
+   "loc": "Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "mont-st-michael-q65",
+   "img": "images/catalogue/mont-st-michael-q65.jpg",
+   "w": 1200,
+   "h": 848
+  },
+  {
+   "t": "Sennen Light",
+   "loc": "Sennen, Cornwall",
+   "s": "60×30cm · Oil on board",
+   "p": "2400",
+   "room": "sennen-light",
+   "img": "images/catalogue/sennen-light.jpg",
+   "w": 1200,
+   "h": 915
+  },
+  {
+   "t": "St Ives",
+   "loc": "St Ives, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "st-ives-wdb",
+   "img": "images/catalogue/st-ives-wdb.jpg",
+   "w": 1200,
+   "h": 881
+  },
+  {
+   "t": "North Cornwall Light (Godrevy)",
+   "loc": "Godrevy, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "north-cornwall-light-godrevy-u60",
+   "img": "images/catalogue/north-cornwall-light-godrevy-u60.jpg",
+   "w": 1200,
+   "h": 850
+  },
+  {
+   "t": "Chapel Porth Engines",
+   "loc": "Chapel Porth, Cornwall",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "mine",
+   "img": "images/catalogue/mine.jpg",
+   "w": 1200,
+   "h": 457
+  },
+  {
+   "t": "Chapel Porth",
+   "loc": "Chapel Porth, Cornwall",
+   "s": "60×30cm · Oil on board",
+   "p": "2400",
+   "room": "chapel-porth",
+   "img": "images/catalogue/chapel-porth.jpg",
+   "w": 1200,
+   "h": 579
+  },
+  {
+   "t": "Chapel Porth High Water",
+   "loc": "Chapel Porth, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "chapel-porth-high-water-3k0",
+   "img": "images/catalogue/chapel-porth-high-water-3k0.jpg",
+   "w": 1200,
+   "h": 849
+  },
+  {
+   "t": "St Agnes Lifeguards",
+   "loc": "St Agnes, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "st-agnes-lifeguards-otf",
+   "img": "images/catalogue/st-agnes-lifeguards-otf.jpg",
+   "w": 1200,
+   "h": 862
+  },
+  {
+   "t": "St Agnes Surfers",
+   "loc": "St Agnes, Cornwall",
+   "s": "42×30cm · Oil on board",
+   "p": "1550",
+   "room": "st-agnes-surfers",
+   "img": "images/catalogue/st-agnes-surfers.jpg",
+   "w": 1200,
+   "h": 840
+  },
+  {
+   "t": "Lusty Glaze Beach",
+   "loc": "Cornwall",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "lusty-glaze",
+   "img": "images/catalogue/lusty-glaze.jpg",
+   "w": 1200,
+   "h": 445
+  },
+  {
+   "t": "Porthilly Rock Cornwall",
+   "loc": "Porthilly, Cornwall",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "porthilly-rock-cornwall-0n4",
+   "img": "images/catalogue/porthilly-rock-cornwall-0n4.jpg",
+   "w": 1200,
+   "h": 445
+  },
+  {
+   "t": "Fort View (Polhawn, Plymouth)",
+   "loc": "Polhawn, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "fort-view-polhawn-plymouth-tzs",
+   "img": "images/catalogue/fort-view-polhawn-plymouth-tzs.jpg",
+   "w": 1200,
+   "h": 851
+  }
+ ]
+}
