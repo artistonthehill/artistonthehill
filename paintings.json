@@ -1,5 +1,14 @@
 [
  {
+  "id": "ole-harry-swanage-m6l",
+  "title": "Ole Harry (Swanage)",
+  "img": "images/ole-harry-swanage-m6l.jpg",
+  "price": "£1,320",
+  "size": "A3 (30×42cm) · Oil on board",
+  "lat": 50.6410456,
+  "lng": -1.9245071
+ },
+ {
   "id": "the-boat-race-qnj",
   "title": "The Boat Race",
   "img": "images/the-boat-race-qnj.jpg",
@@ -120,12 +129,11 @@
   "id": "chapel-porth-beach",
   "title": "Chapel Porth Beach",
   "img": "images/chapel-porth-beach.jpg",
-  "price": "Sold",
+  "price": "£3,250",
   "size": "80×30cm · Oil on board",
   "lat": 50.301066,
   "lng": -5.236108,
-  "collection": "uk",
-  "sold": true
+  "collection": "uk"
  },
  {
   "id": "noss-mayo-6yy",
