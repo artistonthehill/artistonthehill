@@ -1,0 +1,78 @@
+{
+ "t": "Jersey",
+ "updated": "2026-12-05",
+ "n": "The Jersey paintings that are still with me, with Mont Orgueil first. Tap any picture for a closer look.",
+ "paintings": [
+  {
+   "t": "Below the Sovereign Line",
+   "loc": "Mont Orgueil, Gorey, Jersey",
+   "s": "Triptych · three 60×80cm panels · Oil",
+   "p": "23950",
+   "room": "below-the-sovereign-line",
+   "img": "images/catalogue/below-the-sovereign-line.jpg",
+   "w": 1200,
+   "h": 515
+  },
+  {
+   "t": "La Corbiere",
+   "loc": "La Corbière, Jersey",
+   "s": "61×92cm · Oil on canvas",
+   "p": "7600",
+   "room": "la-corbiere-49n",
+   "img": "images/catalogue/la-corbiere-49n.jpg",
+   "w": 900,
+   "h": 1381,
+   "tall": true
+  },
+  {
+   "t": "Rozel Harbour",
+   "loc": "Rozel, Jersey",
+   "s": "60×42cm · Oil on birch board",
+   "p": "4200",
+   "room": "rozel-harbour",
+   "img": "images/catalogue/rozel-harbour.jpg",
+   "w": 1200,
+   "h": 835
+  },
+  {
+   "t": "Elizabeth (Jersey)",
+   "loc": "Jersey",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "elizabeth-jersey-fh6",
+   "img": "images/catalogue/elizabeth-jersey-fh6.jpg",
+   "w": 1200,
+   "h": 830
+  },
+  {
+   "t": "St Catherine’s, Jersey",
+   "loc": "St Catherine’s, Jersey",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "st-catherine-s-jersey-ond",
+   "img": "images/catalogue/st-catherine-s-jersey-ond.jpg",
+   "w": 1200,
+   "h": 817
+  },
+  {
+   "t": "Martello. Jersey",
+   "loc": "Jersey",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "martello-jersey-n1w",
+   "img": "images/catalogue/martello-jersey-n1w.jpg",
+   "w": 1200,
+   "h": 834
+  },
+  {
+   "t": "Corbiere Study",
+   "loc": "La Corbière, Jersey",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "corbiere-study-l6o",
+   "img": "images/catalogue/corbiere-study-l6o.jpg",
+   "w": 1200,
+   "h": 843
+  }
+ ]
+}
