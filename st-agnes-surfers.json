@@ -1,12 +1,12 @@
 {
  "t": "St Agnes Surfers",
- "updated": "2026-12-01",
+ "updated": "2026-12-06",
  "s": "42×30cm · Oil on board",
  "p": "1550",
  "v": true,
  "f": true,
  "d": "crate",
- "sold": false,
+ "sold": true,
  "w": true,
  "pr": true,
  "i": "images/st-agnes-surfers.jpg"
