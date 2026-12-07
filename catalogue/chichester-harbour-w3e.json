@@ -1,0 +1,67 @@
+{
+  "t": "Chichester Harbour",
+  "updated": "2026-12-07",
+  "n": "The Chichester Harbour paintings that are still with me: Bosham, Itchenor, West Wittering and Hayling Island. Tap any picture for a closer look.",
+  "paintings": [
+    {
+      "t": "Bosham Causeway",
+      "loc": "Bosham, Sussex",
+      "s": "80×30cm · Oil on board",
+      "p": "3250",
+      "room": "bosham",
+      "img": "images/catalogue/bosham.jpg",
+      "w": 1200,
+      "h": 457
+    },
+    {
+      "t": "Bosham Sailing Club",
+      "loc": "Bosham, Sussex",
+      "s": "80×30cm · Oil on board",
+      "p": "3250",
+      "room": "bosham-sailing-club-7c1",
+      "img": "images/catalogue/bosham-sailing-club-7c1.jpg",
+      "w": 1200,
+      "h": 427
+    },
+    {
+      "t": "Itchenor in the Sun",
+      "loc": "Itchenor, Sussex",
+      "s": "60×30cm · Oil on canvas",
+      "p": "2400",
+      "room": "itchenor",
+      "img": "images/catalogue/itchenor.jpg",
+      "w": 1200,
+      "h": 585
+    },
+    {
+      "t": "East Head",
+      "loc": "West Wittering, Sussex",
+      "s": "80×30cm · Oil on board",
+      "p": "3250",
+      "room": "east-head",
+      "img": "images/catalogue/east-head.jpg",
+      "w": 1200,
+      "h": 452
+    },
+    {
+      "t": "West Wittering Sparkle",
+      "loc": "West Wittering, Sussex",
+      "s": "80×30cm · Oil on board",
+      "p": "3250",
+      "room": "west-wittering-sparkle",
+      "img": "images/catalogue/west-wittering-sparkle.jpg",
+      "w": 1200,
+      "h": 441
+    },
+    {
+      "t": "Hayling Island Elites",
+      "loc": "Hayling Island, Hampshire",
+      "s": "A3 (30×42cm) · Oil on board",
+      "p": "1550",
+      "room": "hayling-island-elites-d5l",
+      "img": "images/catalogue/hayling-island-elites-d5l.jpg",
+      "w": 1200,
+      "h": 850
+    }
+  ]
+}
