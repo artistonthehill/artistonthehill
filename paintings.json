@@ -1,5 +1,14 @@
 [
  {
+  "id": "brancaster-staithes-5vw",
+  "title": "Brancaster Staithes",
+  "img": "images/brancaster-staithes-5vw.jpg",
+  "price": "£1,550",
+  "size": "A3 (30×42cm) · Oil on board",
+  "lat": 52.9675199,
+  "lng": 0.6677607
+ },
+ {
   "id": "crickhowell-la8",
   "title": "Crickhowell",
   "img": "images/crickhowell-la8.jpg",
