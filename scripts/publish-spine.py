@@ -46,6 +46,11 @@ WHITELIST = {
 }
 CARRY_FORWARD = {"datePainted"}         # site-only keys we preserve per id
 
+# The relay from Sold onwards. Read to decide "sold", never published itself.
+# (Desk, 4 Dec 2026: Chapel Porth Beach came back on sale because its Sold tick was off though the office had it at Sold.)
+F_STAGE = "fldZ6DTFVAJtkzpiz"
+PAST_STAGES = {"Sold", "Paid", "TOAT registered", "Framed and crated", "Dispatched", "Delivered", "Registered"}
+
 def fetch_all():
     records, offset = [], None
     while True:
@@ -75,6 +80,12 @@ def project(f):
         v = f.get(fid)
         if v in (None, "", False): continue
         out[key] = v
+    # Stage Sold-or-later counts as sold even when the tick is off: the tick and the Stage can never disagree on the site
+    stage = f.get(F_STAGE)
+    if isinstance(stage, dict): stage = stage.get("name")
+    if stage in PAST_STAGES:
+        out["sold"] = True
+        out["price"] = "Sold"
     return out
 
 def main():

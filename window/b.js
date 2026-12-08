@@ -45,14 +45,14 @@ async function refresh(quiet){
 }
 
 // ---------- the card ----------
-function blank(){ return {id:null,slug:'',pics:null,picSrc:'',title:'',lat:'',lng:'',chip:'',w:'',h:'',medium:MEDIA[0],pchip:'',price:'',live:false,sold:false,loc:'',notes:'',region:'',place:'',frame:'',frame0:'',framed:false,framed0:false,sells:true,sells0:true,depth:'',depth0:'',want:false,want0:false,row:null}; }
+function blank(){ return {id:null,slug:'',pics:null,picSrc:'',title:'',lat:'',lng:'',chip:'',w:'',h:'',medium:MEDIA[0],pchip:'',price:'',live:false,sold:false,sold0:false,loc:'',notes:'',region:'',place:'',frame:'',frame0:'',framed:false,framed0:false,sells:true,sells0:true,depth:'',depth0:'',want:false,want0:false,row:null}; }
 function openCard(r){
   cur=blank();
   if(r){ const f=r.f; cur.id=r.id; cur.row=r; cur.slug=f[F.slug]||''; cur.picSrc=cardSrc(r); cur.title=f[F.title]||'';
     cur.lat=f[F.lat]==null?'':f[F.lat]; cur.lng=f[F.lng]==null?'':f[F.lng];
     const s=parseSize(f[F.size]); cur.chip=s.chip; cur.w=s.w; cur.h=s.h; cur.medium=s.medium;
     const p=f[F.price]; if(p!=null&&p!==''){ cur.price=String(Math.round(p)); cur.pchip=PRICES.indexOf(cur.price)>=0?cur.price:'Custom'; }
-    cur.live=!!f[F.publish]; cur.sold=!!f[F.sold]; cur.loc=f[F.loc]||''; cur.notes=f[F.notes]||''; cur.region=regionOf(r); cur.place=placeOf(r);
+    cur.live=!!f[F.publish]; cur.sold=!!f[F.sold]||PAST_STAGES.indexOf(selName(f[F.stage]))>=0; cur.sold0=cur.sold; cur.loc=f[F.loc]||''; cur.notes=f[F.notes]||''; cur.region=regionOf(r); cur.place=placeOf(r);
     cur.frame=cur.frame0=frameOf(r); cur.framed=cur.framed0=!!cur.frame||!!f[F.framed]; cur.sells=cur.sells0=cur.frame?!!f[F.sellsWith]:true; cur.depth=cur.depth0=(f[F.depth]==null?'':String(f[F.depth])); cur.want=cur.want0=!!f[F.want]; }
   else { if(PRESET.region) cur.region=PRESET.region; if(PRESET.place) cur.place=PRESET.place; const wt=PLACESL.find(p=>selName(p.f[P.kind])==='Tony'); if(!cur.place&&wt) cur.place=wt.id; }
   $('cardTitle').textContent=r?(cur.title||'Card'):'New card'; $('cardSub').textContent=r?(cur.slug||''):'';
@@ -97,7 +97,8 @@ function drawForm(){
   $('sellsSw').style.display=cur.frame?'flex':'none'; $('sellsTog').classList.toggle('on',cur.sells); $('sellsS').textContent=cur.sells?'The frame goes with the painting when it sells':'The frame comes off and goes back to stock when it sells';
   $('fDepth').value=cur.depth;
   const st=cur.row?selName(cur.row.f[F.stage]):''; const past=PAST_STAGES.indexOf(st)>=0;
-  $('soldS').textContent=cur.sold?(past?('Stage '+st+' — stays as the office set it'):'Stage moves to Sold when you save; Books takes it from there'):'Marks it sold on the spine — the office does the rest';
+  $('soldS').textContent=cur.sold?(past?('Stage '+st+' — stays as the office set it'):'Stage moves to Sold when you save; Books takes it from there')
+    :(unsoldTo()?('Not sold — Stage goes back to '+unsoldTo()+' when you save, with a ledger line'):'Marks it sold on the spine — the office does the rest');
   $('stageNote').textContent=cur.row?('Stage: '+((cur.row.f[F.stage]||{}).name||cur.row.f[F.stage]||'—')+' (the office moves this)'):'Stage will be Carded';
   drawDelete();
   saveState();
@@ -136,12 +137,17 @@ function saveState(){
   const m=missing(); const b=$('saveBtn'); b.disabled=m.length>0;
   b.textContent=m.length?('Needs '+m.join(', ')):(cur.id?'Save changes':'Save to the spine');
 }
+// where an un-ticked card goes back to: On sale if it is live on the website, else Carded. Only from Stage Sold itself —
+// Paid or later means money has moved, and only the office can bring that back.
+function unsoldTo(){ if(cur.sold||!cur.sold0||!cur.row) return ''; if(selName(cur.row.f[F.stage])!=='Sold') return ''; return cur.live?'On sale':'Carded'; }
 function gather(){
   cur.title=String(cur.title||'').trim(); cur.lat=String(cur.lat||'').trim(); cur.lng=String(cur.lng||'').trim(); cur.loc=String(cur.loc||'').trim();
   const f={}; f[F.title]=cur.title; f[F.size]=sizeText(cur.chip,cur.w,cur.h,cur.medium);
   f[F.price]=+cur.price; f[F.priceDisp]=cur.sold?'Sold':money(cur.price); f[F.publish]=cur.live; f[F.sold]=cur.sold;
   // the relay: Tony moves cards to Sold; never backwards from here
   if(cur.sold&&cur.id){ const st=selName(cur.row.f[F.stage]); if(PAST_STAGES.indexOf(st)<0) f[F.stage]='Sold'; }
+  // un-ticked: the one backwards move the Window makes, Sold → On sale / Carded, and only with a ledger line (Desk, 4 Dec)
+  cur.unsold=null; const back=unsoldTo(); if(back){ f[F.stage]=back; cur.unsold={from:'Sold',to:back}; }
   if(cur.lat!==''&&cur.lng!==''&&!isNaN(+cur.lat)&&!isNaN(+cur.lng)){ f[F.lat]=+cur.lat; f[F.lng]=+cur.lng; }
   if(!cur.region) cur.region=(cur.lat!==''&&cur.lng!=='')?regionFor(cur.lat,cur.lng,null).region:(cur.want?'':'Studio');
   if(cur.region) f[F.region]=cur.region;
@@ -183,6 +189,13 @@ async function save(){
     if(isNew){ f[F.slug]=slug; f[F.stage]=cur.sold?'Sold':'Carded'; if(!f[F.lat]){ /* no pin: nothing written */ } const rec=await createCard(f); cur.id=rec.id; cur.row={id:rec.id,created:rec.createdTime||new Date().toISOString(),f:rec.fields||f}; SPINE.unshift(cur.row); }
     else { const rec=await patchCard(cur.id,f); cur.row.f=Object.assign({},cur.row.f,rec.fields||f); }
     cacheSpine(); return ''; }});
+  if(cur.unsold){ names.push('Ledger line: not sold, Stage back to '+cur.unsold.to); steps.push({fn:async()=>{
+    const inv=(cur.row.f[F.invoices]||[]).length; const title=cur.title||slug;
+    await ppPost(LEDGER,{[LG.entry]:'Tony · Sold un-ticked in the Window — Stage moved back '+cur.unsold.from+' → '+cur.unsold.to+': not sold · '+title,[LG.date]:ppIso(),[LG.who]:'Tony',[LG.painting]:[cur.id],
+      [LG.done]:'Tony un-ticked Sold on the card in the Window app and saved. The app moved Stage back from '+cur.unsold.from+' to '+cur.unsold.to+', cleared the Sold tick and put the price back in place of \u201cSold\u201d.'+(inv?' This card has '+inv+' linked invoice'+(inv>1?'s':'')+' — Books to check before anything else moves.':' No invoice is linked to this card.'),
+      [LG.next]:inv?'BOOKS: check the linked invoice against this — if it is paid, the card should not have been brought back.':'Nothing — the card is back on the walls.',
+      'fldYxrRr9KLCFvuU9':cur.unsold.from+' → '+cur.unsold.to});
+    cur.unsold=null; return '✓'; }}); }
   names.push('In the spine'); steps.push({fn:async()=>{ const t=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); return '✓ '+t; }});
   // the website: republish when Live changes, or when a Live card changes anything the site shows
   const before=cur.row?Object.assign({},cur.row.f):{}; const wasLive=!!before[F.publish];
@@ -195,7 +208,7 @@ async function save(){
   }
   showSteps(names);
   const ok=await runSteps(steps,0);
-  if(ok){ if(cur.pics) remember(slug,cur.pics); cur.pics=null; cur.picSrc=cardSrc(cur.row); $('cardTitle').textContent=cur.title; $('cardSub').textContent=slug; drawPic(); renderHome(); toast(isNew?'Card made — in the spine':'Card updated'); $('saveBtn').disabled=false; saveState(); }
+  if(ok){ cur.sold0=cur.sold; if(cur.pics) remember(slug,cur.pics); cur.pics=null; cur.picSrc=cardSrc(cur.row); $('cardTitle').textContent=cur.title; $('cardSub').textContent=slug; drawPic(); renderHome(); toast(isNew?'Card made — in the spine':'Card updated'); $('saveBtn').disabled=false; saveState(); }
 }
 // a new picture for an existing card: same two paths, overwritten; nothing else on the card changes
 async function replacePicture(file){
@@ -289,7 +302,9 @@ window.addEventListener('DOMContentLoaded',()=>{
   $('sellsTog').onclick=()=>{ cur.sells=!cur.sells; drawForm(); };
   $('wantTog').onclick=()=>{ cur.want=!cur.want; drawForm(); };
   $('fFrame').addEventListener('change',()=>{ const t=$('fFrame').value.trim().toUpperCase(); if(!t) return; const x=FRAMESL.find(z=>String(z.f[FR.id]||'').toUpperCase()===t); if(!x){ toast('No frame called '+t+' on the spine'); return; } cur.frame=x.id; cur.framed=true; cur.sells=true; $('fFrame').value=''; drawForm(); });
-  $('soldTog').onclick=()=>{ cur.sold=!cur.sold;
+  $('soldTog').onclick=()=>{
+    if(cur.sold&&cur.row){ const st=selName(cur.row.f[F.stage]); if(PAST_STAGES.indexOf(st)>0){ toast('Stage is '+st+' — money has moved, so only the office can bring this back. Say so in a chat.',4200); return; } }
+    cur.sold=!cur.sold;
     if(cur.sold){ const wt=PLACESL.find(p=>selName(p.f[P.kind])==='Tony'), col=PLACESL.find(p=>selName(p.f[P.kind])==='Collector');
       if(col&&(!cur.place||(wt&&cur.place===wt.id))) cur.place=col.id; }
     drawForm(); };
