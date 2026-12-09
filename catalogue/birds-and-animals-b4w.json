@@ -1,0 +1,141 @@
+{
+ "t": "Birds and animals",
+ "updated": "2026-12-09",
+ "n": "Birds first: a kingfisher, a magpie, a raven, pelicans and pheasants. Then the other animals and the horses. Most of these are studio paintings. Tap any picture for a closer look.",
+ "paintings": [
+  {
+   "t": "Poise",
+   "loc": "Kingfisher · Studio painting",
+   "s": "A2 (42×60cm) · Oil on board",
+   "p": "4200",
+   "room": "poise-i4g",
+   "img": "images/catalogue/poise-i4g.jpg",
+   "w": 800,
+   "h": 1137,
+   "tall": true
+  },
+  {
+   "t": "Evening Dress",
+   "loc": "Magpie · Studio painting",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "evening-dress-ul7",
+   "img": "images/catalogue/evening-dress-ul7.jpg",
+   "w": 1200,
+   "h": 843
+  },
+  {
+   "t": "Like This Post",
+   "loc": "Raven · Studio painting",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "like-this-post",
+   "img": "images/catalogue/like-this-post.jpg",
+   "w": 800,
+   "h": 2182,
+   "tall": true
+  },
+  {
+   "t": "Pelicans",
+   "loc": "Pelicans",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "pelicans-qub",
+   "img": "images/catalogue/pelicans-qub.jpg",
+   "w": 1200,
+   "h": 848
+  },
+  {
+   "t": "Pheasant",
+   "loc": "Studio painting",
+   "s": "75×90cm · Oil on canvas",
+   "p": "7600",
+   "room": "pheasant",
+   "img": "images/catalogue/pheasant.jpg",
+   "w": 1200,
+   "h": 986
+  },
+  {
+   "t": "Pheasants at Leisure",
+   "loc": "Pheasants on the lawn",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "pheasants-at-leisure-36a",
+   "img": "images/catalogue/pheasants-at-leisure-36a.jpg",
+   "w": 1200,
+   "h": 450
+  },
+  {
+   "t": "Lucid Poultry",
+   "loc": "Studio painting",
+   "s": "Oil on canvas",
+   "p": "7600",
+   "room": "lucid-poultry-k9h",
+   "img": "images/catalogue/lucid-poultry-k9h.jpg",
+   "w": 1200,
+   "h": 799
+  },
+  {
+   "t": "Otter and Capybara",
+   "loc": "Studio painting",
+   "s": "61×91cm · Oil on canvas",
+   "p": "7600",
+   "room": "otter-and-capybara",
+   "img": "images/catalogue/otter-and-capybara.jpg",
+   "w": 1200,
+   "h": 793
+  },
+  {
+   "t": "Interesting Friends",
+   "loc": "Studio painting",
+   "s": "120×100cm · Oil on board",
+   "p": "10300",
+   "room": "interesting-friends",
+   "img": "images/catalogue/interesting-friends.jpg",
+   "w": 1200,
+   "h": 1000
+  },
+  {
+   "t": "Neon Monk",
+   "loc": "Studio painting",
+   "s": "120×90cm · Oil on canvas",
+   "p": "10300",
+   "room": "neon-monk",
+   "img": "images/catalogue/neon-monk.jpg",
+   "w": 900,
+   "h": 1185,
+   "tall": true
+  },
+  {
+   "t": "Dual Accord",
+   "loc": "Polo at Cowdray",
+   "s": "50×75cm · Oil on board",
+   "p": "6480",
+   "room": "dual-accord-quq",
+   "img": "images/catalogue/dual-accord-quq.jpg",
+   "w": 797,
+   "h": 1200,
+   "tall": true
+  },
+  {
+   "t": "Wellington Horse Trials I",
+   "loc": "Painted live at the event",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "wellington-horse-trials-2026",
+   "img": "images/catalogue/wellington-horse-trials-2026.jpg",
+   "w": 1200,
+   "h": 447
+  },
+  {
+   "t": "Wellington Horse Trials II",
+   "loc": "Painted live at the event",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "wellington-horse-trials-ii-k4m",
+   "img": "images/catalogue/wellington-horse-trials-ii-k4m.jpg",
+   "w": 1200,
+   "h": 453
+  }
+ ]
+}
