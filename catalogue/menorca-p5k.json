@@ -1,0 +1,57 @@
+{
+ "t": "Menorca",
+ "updated": "2026-12-09",
+ "n": "The handful of Menorca paintings still with me, all from June 2023. Tap any picture for a closer look.",
+ "paintings": [
+  {
+   "t": "Cala Mitjana",
+   "loc": "Cala Mitjana, Menorca",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "cala-mitjana-q2f",
+   "img": "images/catalogue/cala-mitjana-q2f.jpg",
+   "w": 1200,
+   "h": 847
+  },
+  {
+   "t": "Cala Galdana Bridge",
+   "loc": "Cala Galdana, Menorca",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "cala-galdana-bridge-3c4",
+   "img": "images/catalogue/cala-galdana-bridge-3c4.jpg",
+   "w": 1200,
+   "h": 844
+  },
+  {
+   "t": "Galdana Sunset",
+   "loc": "Cala Galdana, Menorca",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "galdana-sunset-c78",
+   "img": "images/catalogue/galdana-sunset-c78.jpg",
+   "w": 1200,
+   "h": 847
+  },
+  {
+   "t": "Hidden Hut",
+   "loc": "Menorca",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "hidden-hut-in5",
+   "img": "images/catalogue/hidden-hut-in5.jpg",
+   "w": 1200,
+   "h": 820
+  },
+  {
+   "t": "Menorca",
+   "loc": "Menorca",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "menorca-hcw",
+   "img": "images/catalogue/menorca-hcw.jpg",
+   "w": 1200,
+   "h": 832
+  }
+ ]
+}
