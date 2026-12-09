@@ -1,0 +1,597 @@
+{
+ "t": "Lewes, East Sussex and South Devon",
+ "updated": "2026-12-09",
+ "n": "Lewes and Harvey’s Brewery first, then the Downs and the East Sussex coast from Ovingdean round to Bexhill, then South Devon: Burgh Island, Salcombe and the Dart. Nothing from the Teign yet. Tap any picture for a closer look.",
+ "paintings": [
+  {
+   "t": "Cliffe Bridge",
+   "loc": "Lewes, with Harvey’s Brewery",
+   "s": "42×30cm · Oil on board",
+   "p": "1550",
+   "room": "cliffe-bridge",
+   "img": "images/catalogue/cliffe-bridge.jpg",
+   "w": 1200,
+   "h": 853
+  },
+  {
+   "t": "After Ravilious. Shepherds Cottage",
+   "loc": "The Downs near Lewes",
+   "s": "42×30cm · Oil on board",
+   "p": "1550",
+   "room": "ravilious-1",
+   "img": "images/catalogue/ravilious-1.jpg",
+   "w": 1200,
+   "h": 844
+  },
+  {
+   "t": "Ravilious Shepherds Cottage 2",
+   "loc": "The Downs near Lewes",
+   "s": "42×30cm · Oil on board",
+   "p": "1550",
+   "room": "ravilious-2",
+   "img": "images/catalogue/ravilious-2.jpg",
+   "w": 1200,
+   "h": 825
+  },
+  {
+   "t": "Ouse Valley, Piddinghoe",
+   "loc": "Piddinghoe, Sussex",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "ouse-valley-piddinghoe-tqn",
+   "img": "images/catalogue/ouse-valley-piddinghoe-tqn.jpg",
+   "w": 1200,
+   "h": 817
+  },
+  {
+   "t": "Piddinghoe Lake",
+   "loc": "Piddinghoe",
+   "s": "42×30cm · Oil on board",
+   "p": "1550",
+   "room": "piddinghoe-lake-wns",
+   "img": "images/catalogue/piddinghoe-lake-wns.jpg",
+   "w": 1200,
+   "h": 813
+  },
+  {
+   "t": "Falmer Pond",
+   "loc": "Falmer, Sussex",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "falmer-pond-1ay",
+   "img": "images/catalogue/falmer-pond-1ay.jpg",
+   "w": 1200,
+   "h": 852
+  },
+  {
+   "t": "Stanmer Light",
+   "loc": "Stanmer Park, Brighton",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "stanmer-light-vea",
+   "img": "images/catalogue/stanmer-light-vea.jpg",
+   "w": 1200,
+   "h": 853
+  },
+  {
+   "t": "Plumpton Racecourse",
+   "loc": "Plumpton, Sussex",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "plumpton-rececourse-840",
+   "img": "images/catalogue/plumpton-rececourse-840.jpg",
+   "w": 1200,
+   "h": 441
+  },
+  {
+   "t": "Sheffield Park",
+   "loc": "Sheffield Park, Sussex",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "sheffield-park",
+   "img": "images/catalogue/sheffield-park.jpg",
+   "w": 1200,
+   "h": 441
+  },
+  {
+   "t": "Crowborough Beacon Golf Club",
+   "loc": "Crowborough, Sussex",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "crowborough-beacon",
+   "img": "images/catalogue/crowborough-beacon.jpg",
+   "w": 1200,
+   "h": 449
+  },
+  {
+   "t": "Bodiam Castle",
+   "loc": "Bodiam, Sussex",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "bodium-castle",
+   "img": "images/catalogue/bodium-castle.jpg",
+   "w": 1200,
+   "h": 452
+  },
+  {
+   "t": "Ovingdean",
+   "loc": "Ovingdean",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "ovingdean-3he",
+   "img": "images/catalogue/ovingdean-3he.jpg",
+   "w": 1200,
+   "h": 850
+  },
+  {
+   "t": "Ovingdean",
+   "loc": "Ovingdean, Sussex",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "ovingdean-panoramic",
+   "img": "images/catalogue/ovingdean-panoramic.jpg",
+   "w": 1200,
+   "h": 422
+  },
+  {
+   "t": "St Wulfrans",
+   "loc": "Ovingdean, Sussex",
+   "s": "42×30cm · Oil on board",
+   "p": "1550",
+   "room": "st-wulfrans",
+   "img": "images/catalogue/st-wulfrans.jpg",
+   "w": 1200,
+   "h": 867
+  },
+  {
+   "t": "That Day on the Undercliff",
+   "loc": "The undercliff, east of Brighton",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "undercliff",
+   "img": "images/catalogue/undercliff.jpg",
+   "w": 1200,
+   "h": 443
+  },
+  {
+   "t": "Rottingdean High Street",
+   "loc": "Rottingdean",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "rottingdean-high-street-owd",
+   "img": "images/catalogue/rottingdean-high-street-owd.jpg",
+   "w": 1200,
+   "h": 836
+  },
+  {
+   "t": "Saltdean Peak",
+   "loc": "Saltdean",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "saltdean-peak-30o",
+   "img": "images/catalogue/saltdean-peak-30o.jpg",
+   "w": 1200,
+   "h": 849
+  },
+  {
+   "t": "Lido at Christmas",
+   "loc": "Saltdean",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "lido-at-christmas-qqw",
+   "img": "images/catalogue/lido-at-christmas-qqw.jpg",
+   "w": 1200,
+   "h": 866
+  },
+  {
+   "t": "Saltdean & Peacehaven Cliffs",
+   "loc": "Saltdean and Peacehaven",
+   "s": "A3 · Oil on board",
+   "p": "1550",
+   "room": "saltdean-peacehaven",
+   "img": "images/catalogue/saltdean-peacehaven.jpg",
+   "w": 1200,
+   "h": 839
+  },
+  {
+   "t": "Kaboom",
+   "loc": "Saltdean",
+   "s": "60×42cm · Oil on board",
+   "p": "4200",
+   "room": "kaboom",
+   "img": "images/catalogue/kaboom.jpg",
+   "w": 1200,
+   "h": 856
+  },
+  {
+   "t": "White Cliffs Sunset",
+   "loc": "Saltdean",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "white-cliffs-sunset-rdx",
+   "img": "images/catalogue/white-cliffs-sunset-rdx.jpg",
+   "w": 1200,
+   "h": 827
+  },
+  {
+   "t": "Beneath the Cliffs",
+   "loc": "Saltdean, Sussex",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "beneath-the-cliffs-5e0",
+   "img": "images/catalogue/beneath-the-cliffs-5e0.jpg",
+   "w": 1200,
+   "h": 848
+  },
+  {
+   "t": "Telscombe Village",
+   "loc": "Telscombe",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "telscombe-village-zy3",
+   "img": "images/catalogue/telscombe-village-zy3.jpg",
+   "w": 1200,
+   "h": 838
+  },
+  {
+   "t": "Leonard’s Yard",
+   "loc": "Newhaven, Sussex",
+   "s": "A2 (42×60cm) · Oil on board",
+   "p": "4200",
+   "room": "leonard-s-yard-hjc",
+   "img": "images/catalogue/leonard-s-yard-hjc.jpg",
+   "w": 1200,
+   "h": 838
+  },
+  {
+   "t": "Splash Point. Seaford",
+   "loc": "Seaford, Sussex",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "splash-point-seaford-zo5",
+   "img": "images/catalogue/splash-point-seaford-zo5.jpg",
+   "w": 1200,
+   "h": 846
+  },
+  {
+   "t": "Seaford and Newhaven",
+   "loc": "Seaford, Sussex",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "seaford-and-newhaven-rd3",
+   "img": "images/catalogue/seaford-and-newhaven-rd3.jpg",
+   "w": 1200,
+   "h": 842
+  },
+  {
+   "t": "Windey River Cuckmere",
+   "loc": "Cuckmere Valley",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "windey-river-cuckmere-ll6",
+   "img": "images/catalogue/windey-river-cuckmere-ll6.jpg",
+   "w": 1200,
+   "h": 442
+  },
+  {
+   "t": "River Beach, Cuckmere",
+   "loc": "Cuckmere Haven",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "river-beach-cuckmere-sn2",
+   "img": "images/catalogue/river-beach-cuckmere-sn2.jpg",
+   "w": 1200,
+   "h": 823
+  },
+  {
+   "t": "Foil River",
+   "loc": "Cuckmere Valley",
+   "s": "60×42cm · Oil on canvas board",
+   "p": "4200",
+   "room": "foil-river",
+   "img": "images/catalogue/foil-river.jpg",
+   "w": 1200,
+   "h": 846
+  },
+  {
+   "t": "Cottages from the East",
+   "loc": "Cuckmere Haven",
+   "s": "42×30cm · Oil on canvas",
+   "p": "1550",
+   "room": "cottages-from-the-east",
+   "img": "images/catalogue/cottages-from-the-east.jpg",
+   "w": 1200,
+   "h": 856
+  },
+  {
+   "t": "Coastguards",
+   "loc": "Cuckmere Haven, Sussex",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "coastguards-o1w",
+   "img": "images/catalogue/coastguards-o1w.jpg",
+   "w": 1200,
+   "h": 833
+  },
+  {
+   "t": "Veranda View",
+   "loc": "Cuckmere Haven, Sussex",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "veranda-view-ugq",
+   "img": "images/catalogue/veranda-view-ugq.jpg",
+   "w": 1200,
+   "h": 843
+  },
+  {
+   "t": "Seven Sisters Gale",
+   "loc": "The Seven Sisters",
+   "s": "80×30cm · Oil on canvas",
+   "p": "3250",
+   "room": "seven-sisters-gale-u9z",
+   "img": "images/catalogue/seven-sisters-gale-u9z.jpg",
+   "w": 1200,
+   "h": 448
+  },
+  {
+   "t": "Winter Sisters",
+   "loc": "The Seven Sisters",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "winter-sisters-fn8",
+   "img": "images/catalogue/winter-sisters-fn8.jpg",
+   "w": 1200,
+   "h": 428
+  },
+  {
+   "t": "Zebra Sisters",
+   "loc": "The Seven Sisters",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "zebra-sisters-r52",
+   "img": "images/catalogue/zebra-sisters-r52.jpg",
+   "w": 1200,
+   "h": 447
+  },
+  {
+   "t": "Sisters Study",
+   "loc": "The Seven Sisters",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "sisters-study-q3d",
+   "img": "images/catalogue/sisters-study-q3d.jpg",
+   "w": 1200,
+   "h": 844
+  },
+  {
+   "t": "Birling Gap low tide",
+   "loc": "Birling Gap, Sussex",
+   "s": "59.5×42cm · Oil on canvas",
+   "p": "4200",
+   "room": "birling-gap-low-tide",
+   "img": "images/catalogue/birling-gap-low-tide.jpg",
+   "w": 1200,
+   "h": 842
+  },
+  {
+   "t": "Beachy Head Reflective",
+   "loc": "Beachy Head, Sussex",
+   "s": "79.6×59.6cm · Oil on canvas",
+   "p": "5950",
+   "room": "beachy-head-reflective",
+   "img": "images/catalogue/beachy-head-reflective.jpg",
+   "w": 1200,
+   "h": 907
+  },
+  {
+   "t": "Beachy Walk",
+   "loc": "Beachy Head, Sussex",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "beachy-head-walk",
+   "img": "images/catalogue/beachy-head-walk.jpg",
+   "w": 1200,
+   "h": 447
+  },
+  {
+   "t": "The Very Edge",
+   "loc": "Beachy Head, Sussex",
+   "s": "80×60cm · Oil on board",
+   "p": "5950",
+   "room": "very-edge",
+   "img": "images/catalogue/very-edge.jpg",
+   "w": 1200,
+   "h": 900
+  },
+  {
+   "t": "Eastbourne pier",
+   "loc": "Eastbourne",
+   "s": "80×30cm · Oil on canvas",
+   "p": "3250",
+   "room": "eastbourne-pier-nar",
+   "img": "images/catalogue/eastbourne-pier-nar.jpg",
+   "w": 1200,
+   "h": 442
+  },
+  {
+   "t": "Eastbourne Pier",
+   "loc": "Eastbourne",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "eastbourne-pier-0uy",
+   "img": "images/catalogue/eastbourne-pier-0uy.jpg",
+   "w": 1200,
+   "h": 842
+  },
+  {
+   "t": "Eastbourne MacMillan Walk",
+   "loc": "Eastbourne",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "eastbourne-macmillan-walk-lbf",
+   "img": "images/catalogue/eastbourne-macmillan-walk-lbf.jpg",
+   "w": 1200,
+   "h": 444
+  },
+  {
+   "t": "De La Warr Pavilion",
+   "loc": "Bexhill, Sussex",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "delawarr",
+   "img": "images/catalogue/delawarr.jpg",
+   "w": 1200,
+   "h": 431
+  },
+  {
+   "t": "Bexhill Low Tide",
+   "loc": "Bexhill, Sussex",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "bexhill-low-tide-79r",
+   "img": "images/catalogue/bexhill-low-tide-79r.jpg",
+   "w": 1200,
+   "h": 898
+  },
+  {
+   "t": "Bexhill Gallows Hill",
+   "loc": "Bexhill, Sussex",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "bexhill-gallows-hill-o4h",
+   "img": "images/catalogue/bexhill-gallows-hill-o4h.jpg",
+   "w": 1200,
+   "h": 844
+  },
+  {
+   "t": "Afternoon Burgh Island",
+   "loc": "Burgh Island, South Devon",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "afternoon-burgh-island-m48",
+   "img": "images/catalogue/afternoon-burgh-island-m48.jpg",
+   "w": 1200,
+   "h": 450
+  },
+  {
+   "t": "It’s on Stilts!",
+   "loc": "Burgh Island, South Devon",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "it-s-on-stilts-5y5",
+   "img": "images/catalogue/it-s-on-stilts-5y5.jpg",
+   "w": 1200,
+   "h": 849
+  },
+  {
+   "t": "Sea Pool Burgh Island",
+   "loc": "Burgh Island, South Devon",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "sea-pool-unk",
+   "img": "images/catalogue/sea-pool-unk.jpg",
+   "w": 1200,
+   "h": 868
+  },
+  {
+   "t": "Disc Bar",
+   "loc": "Burgh Island, South Devon",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "disc-bar-vj8",
+   "img": "images/catalogue/disc-bar-vj8.jpg",
+   "w": 1200,
+   "h": 931
+  },
+  {
+   "t": "Bantham and Burgh",
+   "loc": "Bantham and Burgh Island, South Devon",
+   "s": "60×42cm · Oil on board",
+   "p": "4200",
+   "room": "bantham-burgh",
+   "img": "images/catalogue/bantham-burgh.jpg",
+   "w": 1200,
+   "h": 839
+  },
+  {
+   "t": "Back O the Ship",
+   "loc": "Burgh Island, South Devon",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "back-o-the-ship-tcf",
+   "img": "images/catalogue/back-o-the-ship-tcf.jpg",
+   "w": 1200,
+   "h": 444
+  },
+  {
+   "t": "Thurlestone West",
+   "loc": "Thurlestone, South Devon",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "thurlestone-west",
+   "img": "images/catalogue/thurlestone-west.jpg",
+   "w": 1200,
+   "h": 439
+  },
+  {
+   "t": "Thurlestone",
+   "loc": "Thurlestone, South Devon",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "thurlestone-vl7",
+   "img": "images/catalogue/thurlestone-vl7.jpg",
+   "w": 1200,
+   "h": 835
+  },
+  {
+   "t": "Thurlestone Beach",
+   "loc": "Thurlestone, South Devon",
+   "s": "42×30cm · Oil on board",
+   "p": "1550",
+   "room": "thurlestone-beach",
+   "img": "images/catalogue/thurlestone-beach.jpg",
+   "w": 1200,
+   "h": 844
+  },
+  {
+   "t": "Noss Mayo",
+   "loc": "Noss Mayo, South Devon",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "noss-mayo-6yy",
+   "img": "images/catalogue/noss-mayo-6yy.jpg",
+   "w": 1200,
+   "h": 442
+  },
+  {
+   "t": "North Sands Glass Beach",
+   "loc": "North Sands, Salcombe, South Devon",
+   "s": "97×60cm · Oil on canvas",
+   "p": "6750",
+   "room": "north-sands-glass-beach-wip-y9g",
+   "img": "images/catalogue/north-sands-glass-beach-wip-y9g.jpg",
+   "w": 1200,
+   "h": 743
+  },
+  {
+   "t": "Dart South (Bayard’s Dartmouth)",
+   "loc": "Dartmouth, South Devon",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "dart-south-bayard-s-dartmouth-a1h",
+   "img": "images/catalogue/dart-south-bayard-s-dartmouth-a1h.jpg",
+   "w": 1200,
+   "h": 838
+  },
+  {
+   "t": "Noss On Dart",
+   "loc": "The River Dart, South Devon",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "noss-on-dart-pv5",
+   "img": "images/catalogue/noss-on-dart-pv5.jpg",
+   "w": 1200,
+   "h": 438
+  }
+ ]
+}
