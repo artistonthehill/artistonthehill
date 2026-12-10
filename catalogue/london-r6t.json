@@ -1,0 +1,67 @@
+{
+ "t": "London",
+ "updated": "2026-12-10",
+ "n": "Battersea Power Station twice, then the Boat Race and three from Richmond. Tap any picture for a closer look.",
+ "paintings": [
+  {
+   "t": "Battersea Diptych",
+   "loc": "Battersea Power Station, London",
+   "s": "84×30cm · Oil on board",
+   "p": "3600",
+   "room": "battersea-diptych-79n",
+   "img": "images/catalogue/battersea-diptych-79n.jpg",
+   "w": 1200,
+   "h": 422
+  },
+  {
+   "t": "Battersea Power Station Sunset",
+   "loc": "Battersea, London",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "battersea-power-station-sunset-4dd",
+   "img": "images/catalogue/battersea-power-station-sunset-4dd.jpg",
+   "w": 1200,
+   "h": 842
+  },
+  {
+   "t": "The Boat Race",
+   "loc": "The Thames, London",
+   "s": "A2 (42×60cm) · Oil on board",
+   "p": "4200",
+   "room": "the-boat-race-qnj",
+   "img": "images/catalogue/the-boat-race-qnj.jpg",
+   "w": 1200,
+   "h": 843
+  },
+  {
+   "t": "Richmond Hill",
+   "loc": "Richmond, London",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "richmond-hill-jcc",
+   "img": "images/catalogue/richmond-hill-jcc.jpg",
+   "w": 1200,
+   "h": 446
+  },
+  {
+   "t": "Richmond River",
+   "loc": "Richmond, London",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "richmond-and-the-river-okk",
+   "img": "images/catalogue/richmond-and-the-river-okk.jpg",
+   "w": 1181,
+   "h": 448
+  },
+  {
+   "t": "Richmond Bridge",
+   "loc": "Richmond, London",
+   "s": "60×30cm · Oil on canvas",
+   "p": "2400",
+   "room": "richmond-bridge",
+   "img": "images/catalogue/richmond-bridge.jpg",
+   "w": 1200,
+   "h": 592
+  }
+ ]
+}
