@@ -1,0 +1,67 @@
+{
+ "t": "St Mawes and the Roseland",
+ "updated": "2026-12-10",
+ "n": "St Anthony, the lighthouse on St Anthony Head and Portscatho, then the three from St Mawes. Tap any picture for a closer look.",
+ "paintings": [
+  {
+   "t": "The Quay, St Anthony",
+   "loc": "Gillan Creek, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "the-quay-st-anthony-l3y",
+   "img": "images/catalogue/the-quay-st-anthony-l3y.jpg",
+   "w": 1200,
+   "h": 838
+  },
+  {
+   "t": "St Anthony Head Lighthouse",
+   "loc": "St Anthony Head, Cornwall",
+   "s": "60×80cm",
+   "p": "5950",
+   "room": "st-anthony-head-lighthouse",
+   "img": "images/catalogue/st-anthony-head-lighthouse.jpg",
+   "w": 1200,
+   "h": 1579
+  },
+  {
+   "t": "Portscatho",
+   "loc": "Portscatho, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "portscatho-lgr",
+   "img": "images/catalogue/portscatho-lgr.jpg",
+   "w": 1200,
+   "h": 852
+  },
+  {
+   "t": "Summer Beach St Mawes",
+   "loc": "St Mawes, Cornwall",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "summer-beach-st-mawes-f39",
+   "img": "images/catalogue/summer-beach-st-mawes-f39.jpg",
+   "w": 1200,
+   "h": 452
+  },
+  {
+   "t": "St Mawes Sail",
+   "loc": "St Mawes, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "st-mawes-sail-26n",
+   "img": "images/catalogue/st-mawes-sail-26n.jpg",
+   "w": 1200,
+   "h": 853
+  },
+  {
+   "t": "St Mawes Tabernacle",
+   "loc": "St Mawes, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "st-mawes-tabernacle-00x",
+   "img": "images/catalogue/st-mawes-tabernacle-00x.jpg",
+   "w": 1200,
+   "h": 840
+  }
+ ]
+}
