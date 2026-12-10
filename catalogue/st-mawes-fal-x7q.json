@@ -1,0 +1,97 @@
+{
+ "t": "St Mawes and the Fal",
+ "updated": "2026-12-10",
+ "n": "The beach at St Mawes first, then the other two from the village, and on round the Roseland and across the water to Flushing, Falmouth and Mylor. Tap any picture for a closer look.",
+ "paintings": [
+  {
+   "t": "Summer Beach St Mawes",
+   "loc": "St Mawes, Cornwall",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "summer-beach-st-mawes-f39",
+   "img": "images/catalogue/summer-beach-st-mawes-f39.jpg",
+   "w": 1200,
+   "h": 452
+  },
+  {
+   "t": "St Mawes Sail",
+   "loc": "St Mawes, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "st-mawes-sail-26n",
+   "img": "images/catalogue/st-mawes-sail-26n.jpg",
+   "w": 1200,
+   "h": 853
+  },
+  {
+   "t": "St Mawes Tabernacle",
+   "loc": "St Mawes, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "st-mawes-tabernacle-00x",
+   "img": "images/catalogue/st-mawes-tabernacle-00x.jpg",
+   "w": 1200,
+   "h": 840
+  },
+  {
+   "t": "St Anthony Head Lighthouse",
+   "loc": "St Anthony Head, Cornwall",
+   "s": "60×80cm",
+   "p": "5950",
+   "room": "st-anthony-head-lighthouse",
+   "img": "images/catalogue/st-anthony-head-lighthouse.jpg",
+   "w": 1200,
+   "h": 1579
+  },
+  {
+   "t": "Portscatho",
+   "loc": "Portscatho, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "portscatho-lgr",
+   "img": "images/catalogue/portscatho-lgr.jpg",
+   "w": 1200,
+   "h": 852
+  },
+  {
+   "t": "Flushing Sailing Club",
+   "loc": "Flushing, Cornwall",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "flushing-sailing-club",
+   "img": "images/catalogue/flushing-sailing-club.jpg",
+   "w": 1200,
+   "h": 754
+  },
+  {
+   "t": "Falmouth Quay",
+   "loc": "Falmouth, Cornwall",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "falmouth-quay-rum",
+   "img": "images/catalogue/falmouth-quay-rum.jpg",
+   "w": 1200,
+   "h": 441
+  },
+  {
+   "t": "Mylor Summer",
+   "loc": "Mylor, Cornwall",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "mylor-summer-5nz",
+   "img": "images/catalogue/mylor-summer-5nz.jpg",
+   "w": 1200,
+   "h": 450
+  },
+  {
+   "t": "Mylor",
+   "loc": "Mylor, Cornwall",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "mylor-ewe",
+   "img": "images/catalogue/mylor-ewe.jpg",
+   "w": 1200,
+   "h": 841
+  }
+ ]
+}
