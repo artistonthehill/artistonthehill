@@ -1,15 +1,6 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-17",
  "paintings": [
-  {
-   "t": "Kioni",
-   "s": "42×30cm · Oil on board",
-   "room": "kioni",
-   "img": "images/saltmarsh/kioni.jpg",
-   "sec": "Greece",
-   "w": 800,
-   "h": 574
-  },
   {
    "t": "Ponte de l'Ogio",
    "s": "42×30cm · Oil on canvas-covered board",
@@ -171,6 +162,15 @@
    "sec": "England",
    "w": 800,
    "h": 566
+  },
+  {
+   "t": "Peace At Winter Sun",
+   "s": "A3 (30×42cm) · Oil on board",
+   "room": "peace-at-winter-sun-z9a",
+   "img": "images/saltmarsh/peace-at-winter-sun-z9a.jpg",
+   "sec": "England",
+   "w": 800,
+   "h": 565
   }
  ]
 }
