@@ -24,7 +24,7 @@
   .note{color:var(--text-light);font-size:.92rem;text-align:center;max-width:46ch;margin:10px auto 0;padding:0 24px}
 
   /* the one on the easel */
-  .easel{max-width:900px;margin:36px auto 0;padding:0 16px}
+  .easel{max-width:900px;margin:56px auto 0;padding:0 16px}
   .easel a{display:block;text-decoration:none}
   .easel img{width:100%;display:block;box-shadow:0 14px 44px rgba(26,23,20,.18)}
   .easel-cap{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;padding:16px 4px 0}
@@ -62,13 +62,40 @@
     padding:36px 24px;text-align:center;font-size:.82rem}
   footer a{color:rgba(255,255,255,.75)}
 
-  .now{margin:0 0 34px}
   .now img{width:100%;display:block;border-radius:14px}
   .now-head{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}
   .now-head .t{font-weight:700} .now-head .k{opacity:.6;font-size:.85rem}
   .now-note{margin:14px 0 6px;font-size:1rem;line-height:1.5}
   .now-doors{margin-top:12px}
   .hold{opacity:.7;font-style:italic;margin-top:-6px}
+  /* photo, name form, flags */
+  .hero{max-width:900px;margin:26px auto 0;padding:0 16px}
+  .hero img{width:100%;display:block;box-shadow:0 14px 44px rgba(26,23,20,.18)}
+  .ask{max-width:460px;margin:22px auto 0;padding:0 24px}
+  .ask label{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--text-light);margin:18px 0 6px}
+  .ask input{width:100%;font:inherit;font-size:1.05rem;font-weight:400;color:var(--ink);
+    background:#fff;border:1px solid var(--warm-mid);border-radius:0;padding:14px 14px;-webkit-appearance:none}
+  .ask input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+  .ask .hint{font-size:.8rem;color:var(--text-light);margin-top:6px}
+  .ask button{width:100%;margin-top:22px;font:inherit;font-size:.8rem;letter-spacing:.16em;
+    text-transform:uppercase;background:var(--teal);color:#fff;border:0;border-radius:0;
+    padding:17px 20px;cursor:pointer}
+  .ask button[disabled]{opacity:.6}
+  .ask .err{color:#a2452f;font-size:.9rem;margin-top:12px;min-height:1.2em}
+  .ask .err a{color:inherit}
+  .ask .small{font-size:.8rem;color:var(--text-light);text-align:center;margin-top:14px}
+  .thanks{max-width:460px;margin:26px auto 0;padding:26px 24px;text-align:center;
+    font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-style:italic;
+    border-top:1px solid var(--warm-mid);border-bottom:1px solid var(--warm-mid)}
+  .flags{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:26px auto 0;padding:0 16px}
+  .flags button{font-size:1.7rem;line-height:1;background:none;border:1px solid transparent;
+    padding:8px 9px;cursor:pointer;border-radius:0}
+  .flags button span{display:block;font-family:'Karla',sans-serif;font-size:.58rem;
+    letter-spacing:.14em;color:var(--text-light);margin-top:5px}
+  .flags button[aria-pressed="true"]{border-color:var(--teal)}
+  .flags button[aria-pressed="true"] span{color:var(--teal)}
+  .now{max-width:900px;margin:50px auto 0;padding:0 16px}
 </style>
 </head>
 <body>
@@ -77,19 +104,35 @@
   <div class="brand"><div class="n">TONY / PARSONS</div><div class="s">ARTIST ON THE HILL</div></div>
 </header>
 
-<h1>On <em>the easel</em></h1>
-<p class="note">Most of these are made on location, in a single sitting.
-This is the latest — still smelling faintly of oil paint.</p>
-<p class="note hold" id="hold" hidden>Nothing on the easel today. The latest finished painting is below.</p>
+<div class="hero"><img src="/images/easel-tony.jpg" alt="Tony Parsons painting at his easel in the mountains"></div>
 
+<h1 id="t-h1">See this painting <em>when it&rsquo;s finished.</em></h1>
+<p class="note" id="t-msg">Leave your first name and a WhatsApp number or email, and I will send you a picture of the finished painting later today.</p>
+
+<form class="ask" id="ask" novalidate>
+  <label for="f-name" id="t-name">Your first name</label>
+  <input id="f-name" type="text" autocomplete="given-name" autocapitalize="words" maxlength="40">
+  <label for="f-contact" id="t-contact">WhatsApp number or email</label>
+  <input id="f-contact" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80">
+  <p class="hint" id="t-hint">Please include the country code, e.g. +44.</p>
+  <button type="submit" id="t-send">Send</button>
+  <p class="err" id="err" role="alert"></p>
+  <p class="small" id="t-small">I&rsquo;ll only use it to write to you about this painting.</p>
+</form>
+<p class="thanks" id="thanks" role="status" hidden></p>
+
+<div class="flags" id="flags" aria-label="Language">
+  <button type="button" data-l="en" lang="en">&#x1F1EC;&#x1F1E7;<span>English</span></button>
+  <button type="button" data-l="fr" lang="fr">&#x1F1EB;&#x1F1F7;<span>Fran&ccedil;ais</span></button>
+  <button type="button" data-l="de" lang="de">&#x1F1E9;&#x1F1EA;<span>Deutsch</span></button>
+  <button type="button" data-l="es" lang="es">&#x1F1EA;&#x1F1F8;<span>Espa&ntilde;ol</span></button>
+  <button type="button" data-l="it" lang="it">&#x1F1EE;&#x1F1F9;<span>Italiano</span></button>
+  <button type="button" data-l="ru" lang="ru">&#x1F1F7;&#x1F1FA;<span>&#x420;&#x443;&#x441;&#x441;&#x43A;&#x438;&#x439;</span></button>
+</div>
 
 <div class="now" id="now" hidden>
-  <div class="now-head"><span class="t" id="now-title">You’ve caught me painting.</span><span class="k" id="now-where"></span></div>
+  <div class="now-head"><span class="t">On the easel now</span><span class="k" id="now-where"></span></div>
   <img id="now-img" alt="On the easel">
-  <p class="now-note">To see this one when it&rsquo;s finished, send me your first name and I&rsquo;ll WhatsApp you a private link.</p>
-  <div class="doors now-doors">
-    <a class="door solid" id="now-wa" href="#">Send my name</a>
-  </div>
 </div>
 
 <div class="easel" id="easel"></div>
@@ -130,26 +173,108 @@ function viewLink(p){
 }
 
 
+/* ---- name form and languages ---- */
+const T={
+ en:{h1:"See this painting <em>when it\u2019s finished.</em>",
+  msg:"Leave your first name and a WhatsApp number or email, and I will send you a picture of the finished painting later today.",
+  name:"Your first name",contact:"WhatsApp number or email",hint:"Please include the country code, e.g. +44.",
+  send:"Send",small:"I\u2019ll only use it to write to you about this painting.",
+  eName:"Please add your first name.",eContact:"Please add a WhatsApp number or an email address.",
+  fail:"That didn\u2019t go through. Please try again, or ",failLink:"message me on WhatsApp",
+  thanks:"Thank you, {n}. The picture will be with you later today."},
+ fr:{h1:"Voir ce tableau <em>une fois termin\u00e9.</em>",
+  msg:"Laissez votre pr\u00e9nom et un num\u00e9ro WhatsApp ou une adresse e-mail\u00a0: je vous enverrai une photo du tableau termin\u00e9 plus tard dans la journ\u00e9e.",
+  name:"Votre pr\u00e9nom",contact:"Num\u00e9ro WhatsApp ou e-mail",hint:"Avec l\u2019indicatif du pays, par ex. +33.",
+  send:"Envoyer",small:"Je ne m\u2019en servirai que pour vous \u00e9crire au sujet de ce tableau.",
+  eName:"Il manque votre pr\u00e9nom.",eContact:"Il me faut un num\u00e9ro WhatsApp ou une adresse e-mail.",
+  fail:"L\u2019envoi n\u2019a pas abouti. R\u00e9essayez, ou ",failLink:"\u00e9crivez-moi sur WhatsApp",
+  thanks:"Merci, {n}. La photo vous parviendra plus tard dans la journ\u00e9e."},
+ de:{h1:"Dieses Bild sehen, <em>wenn es fertig ist.</em>",
+  msg:"Hinterlassen Sie Ihren Vornamen und eine WhatsApp-Nummer oder E-Mail-Adresse \u2013 ich schicke Ihnen sp\u00e4ter am Tag ein Foto des fertigen Bildes.",
+  name:"Ihr Vorname",contact:"WhatsApp-Nummer oder E-Mail",hint:"Bitte mit L\u00e4ndervorwahl, z.\u00a0B. +49.",
+  send:"Senden",small:"Ich verwende sie nur, um Ihnen wegen dieses Bildes zu schreiben.",
+  eName:"Bitte geben Sie Ihren Vornamen an.",eContact:"Bitte geben Sie eine WhatsApp-Nummer oder E-Mail-Adresse an.",
+  fail:"Das hat nicht geklappt. Bitte versuchen Sie es noch einmal, oder ",failLink:"schreiben Sie mir auf WhatsApp",
+  thanks:"Danke, {n}. Das Foto kommt sp\u00e4ter am Tag."},
+ es:{h1:"Vea este cuadro <em>cuando est\u00e9 terminado.</em>",
+  msg:"Deje su nombre y un n\u00famero de WhatsApp o un correo electr\u00f3nico, y le enviar\u00e9 una foto del cuadro terminado a lo largo del d\u00eda.",
+  name:"Su nombre",contact:"N\u00famero de WhatsApp o correo electr\u00f3nico",hint:"Con el prefijo del pa\u00eds, p. ej. +34.",
+  send:"Enviar",small:"Solo lo usar\u00e9 para escribirle sobre este cuadro.",
+  eName:"Falta su nombre.",eContact:"Falta un n\u00famero de WhatsApp o un correo electr\u00f3nico.",
+  fail:"No se ha enviado. Int\u00e9ntelo de nuevo, o ",failLink:"escr\u00edbame por WhatsApp",
+  thanks:"Gracias, {n}. Recibir\u00e1 la foto a lo largo del d\u00eda."},
+ it:{h1:"Guardi questo dipinto <em>quando sar\u00e0 finito.</em>",
+  msg:"Lasci il suo nome e un numero WhatsApp o un indirizzo e-mail: le mander\u00f2 una foto del dipinto finito pi\u00f9 tardi in giornata.",
+  name:"Il suo nome",contact:"Numero WhatsApp o e-mail",hint:"Con il prefisso internazionale, ad es. +39.",
+  send:"Invia",small:"Lo user\u00f2 solo per scriverle di questo dipinto.",
+  eName:"Manca il suo nome.",eContact:"Manca un numero WhatsApp o un indirizzo e-mail.",
+  fail:"L\u2019invio non \u00e8 riuscito. Riprovi, oppure ",failLink:"mi scriva su WhatsApp",
+  thanks:"Grazie, {n}. La foto arriver\u00e0 pi\u00f9 tardi in giornata."},
+ ru:{h1:"Посмотрите эту картину, <em>когда она будет готова.</em>",
+  msg:"Оставьте своё имя и номер WhatsApp или адрес электронной почты — сегодня, чуть позже, я пришлю вам фото готовой картины.",
+  name:"Ваше имя",contact:"Номер WhatsApp или e-mail",hint:"С кодом страны, например +7.",
+  send:"Отправить",small:"Я использую их только для того, чтобы написать вам об этой картине.",
+  eName:"Пожалуйста, укажите имя.",eContact:"Пожалуйста, укажите номер WhatsApp или e-mail.",
+  fail:"Не удалось отправить. Попробуйте ещё раз или ",failLink:"напишите мне в WhatsApp",
+  thanks:"Спасибо, {n}. Фото придёт сегодня, чуть позже."}
+};
+const $=id=>document.getElementById(id);
+let LANG="en";
+function setLang(l){
+  if(!T[l]) l="en"; LANG=l; const t=T[l];
+  document.documentElement.lang=l;
+  $("t-h1").innerHTML=t.h1; $("t-msg").textContent=t.msg; $("t-name").textContent=t.name;
+  $("t-contact").textContent=t.contact; $("t-hint").textContent=t.hint; $("t-send").textContent=t.send;
+  $("t-small").textContent=t.small; $("err").textContent="";
+  if(SENT) $("thanks").textContent=t.thanks.replace("{n}",SENT);
+  document.querySelectorAll("#flags button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l?"true":"false"));
+}
+let SENT="";
+document.querySelectorAll("#flags button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
+setLang(((navigator.language||"en").slice(0,2)).toLowerCase());
+
+function okContact(c){
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)) return true;
+  return (c.replace(/\D/g,"").length>=7) && /^[+\d][\d\s().\-]*$/.test(c);
+}
+$("ask").addEventListener("submit",ev=>{
+  ev.preventDefault();
+  const t=T[LANG], name=$("f-name").value.trim().replace(/\s+/g," "), contact=$("f-contact").value.trim();
+  if(!name){ $("err").textContent=t.eName; $("f-name").focus(); return; }
+  if(!okContact(contact)){ $("err").textContent=t.eContact; $("f-contact").focus(); return; }
+  $("err").textContent=""; const btn=$("t-send"); btn.disabled=true;
+  /* The name and contact travel as the tracker's "code", which the alert email and the
+     private Beacons log both carry. Nothing is written to this site. */
+  const tag=(name+" \u00b7 "+contact+" \u00b7 "+LANG).slice(0,140);
+  const q=new URLSearchParams({event:"tapped", page:"easel", who:tag, code:tag,
+    ua:navigator.userAgent||"", tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"",
+    lang:navigator.language||"", ref:document.referrer||"direct", visits:"0"});
+  const done=()=>{ SENT=name; $("ask").hidden=true; $("thanks").textContent=t.thanks.replace("{n}",name);
+    $("thanks").hidden=false; $("thanks").scrollIntoView({block:"center",behavior:"smooth"}); };
+  const failed=()=>{ btn.disabled=false; const e=$("err"); e.textContent=T[LANG].fail;
+    const a=document.createElement("a"); a.textContent=T[LANG].failLink+".";
+    a.href="https://wa.me/447880601709?text="+encodeURIComponent("Hi Tony \u2014 it\u2019s "+name+". I\u2019d like to see the painting when it\u2019s finished.");
+    e.appendChild(a); };
+  const timer=new Promise((_,rej)=>setTimeout(()=>rej(new Error("slow")),12000));
+  Promise.race([fetch(TRACKER+"?"+q.toString(),{mode:"no-cors",cache:"no-store",keepalive:true}),timer])
+    .then(done).catch(failed);
+});
+
+/* the half-finished painting shows only on the day it was put up */
 fetch("/now.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(n=>{
-  if(!n||!n.img){ document.getElementById("hold").hidden=false; return; }
-  document.getElementById("now-img").src="/"+n.img+"?v="+Date.now();
-  if(n.title) document.getElementById("now-title").textContent=n.title;
-  if(n.where) document.getElementById("now-where").textContent=n.where;
-  const title=n.title||"the painting";
-  document.getElementById("now-title").textContent="You\u2019ve caught me painting.";
-  document.getElementById("now-where").textContent=n.where||"";
-  const wa=document.getElementById("now-wa");
-  wa.href="https://wa.me/447880601709?text="+encodeURIComponent("Hi Tony \u2014 I\u2019d like to see "+title+" when it\u2019s finished. [Your first name]");
-  wa.addEventListener("click",()=>{ try{ ping("tapped"); }catch(e){} });
-  document.getElementById("now").hidden=false;
-  document.querySelector("h1").innerHTML="On <em>the easel</em> now";
-}).catch(()=>{ document.getElementById("hold").hidden=false; });
+  const d=new Date(), today=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  if(!n||!n.img||n.date!==today) return;
+  $("now-img").src="/"+n.img+"?v="+Date.now();
+  $("now-where").textContent=n.where||"";
+  $("now").hidden=false;
+}).catch(()=>{});
 
 fetch("/paintings.json?v="+Date.now()).then(r=>r.json()).then(all=>{
   if (!all.length) return;
   const top = all[0];
   document.getElementById("easel").innerHTML =
-    '<a href="'+viewLink(top)+'">'
+    '<div class="recent-head" style="margin-top:20px"><span class="t">Fresh off the easel</span></div>'
+    + '<a href="'+viewLink(top)+'">'
     + '<img src="/'+esc(top.img)+'" alt="'+esc(top.title)+' — oil painting by Tony Parsons">'
     + '<div class="easel-cap"><span class="t">'+esc(top.title)+'</span>'
     + '<span class="m">'+esc(top.size||"")+'</span>'
