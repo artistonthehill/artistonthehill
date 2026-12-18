@@ -96,6 +96,12 @@
   .flags button[aria-pressed="true"]{border-color:var(--teal)}
   .flags button[aria-pressed="true"] span{color:var(--teal)}
   .now{max-width:900px;margin:50px auto 0;padding:0 16px}
+  .mwall{max-width:900px;margin:0 auto}
+  .mcard{display:block;text-decoration:none;margin-bottom:38px}
+  .mcard img{width:100%;height:auto;display:block;box-shadow:0 10px 30px rgba(26,23,20,.16)}
+  .mcard .easel-cap{padding-top:12px}
+  .mcard .easel-cap .t{font-size:1.3rem}
+  #mountains{max-width:932px}
 </style>
 </head>
 <body>
@@ -134,11 +140,9 @@
   <img id="now-img" alt="On the easel">
 </div>
 
-<div class="easel" id="easel"></div>
-
-<div class="recent" id="recent" hidden>
-  <div class="recent-head"><span class="t">Just behind it</span><span class="k">Recent work</span></div>
-  <div class="rgrid" id="rgrid"></div>
+<div class="recent" id="mountains">
+  <div class="recent-head"><span class="t">From the mountains</span><span class="k">Original oil paintings</span></div>
+  <div class="mwall" id="mwall"></div>
 </div>
 
 <div class="doors">
@@ -268,26 +272,12 @@ fetch("/now.json?v="+Date.now()).then(r=>r.ok?r.json():null).then(n=>{
   $("now").hidden=false;
 }).catch(()=>{});
 
-fetch("/paintings.json?v="+Date.now()).then(r=>r.json()).then(all=>{
-  if (!all.length) return;
-  const top = all[0];
-  document.getElementById("easel").innerHTML =
-    '<div class="recent-head" style="margin-top:20px"><span class="t">Fresh off the easel</span></div>'
-    + '<a href="'+viewLink(top)+'">'
-    + '<img src="/'+esc(top.img)+'" alt="'+esc(top.title)+' — oil painting by Tony Parsons">'
-    + '<div class="easel-cap"><span class="t">'+esc(top.title)+'</span>'
-    + '<span class="m">'+esc(top.size||"")+'</span>'
-    + '<span class="p">'+(top.sold?"Sold":esc(top.price||""))+'</span></div></a>';
-  const rest = all.slice(1,7);
-  if (rest.length){
-    document.getElementById("recent").hidden = false;
-    document.getElementById("rgrid").innerHTML = rest.map(p=>
-      '<a class="rcard" href="'+viewLink(p)+'">'
-      + '<img loading="lazy" src="/'+esc(p.img)+'" alt="'+esc(p.title)+' — oil painting by Tony Parsons">'
-      + '<div class="rcap"><div class="t">'+esc(p.title)+(p.sold?'<span class="sold-chip">Sold</span>':'')+'</div>'
-      + '<div class="m">'+esc(p.size||"")+'</div></div></a>').join("");
-  }
-}).catch(()=>{});
+/* Mountain paintings for the winter trip, Meribel first. A fixed list: when one sells, take it out here. */
+const MOUNTAINS=[{"img": "images/meribel-valley-fy2.jpg", "small": "images/easel/meribel-valley-fy2.jpg", "title": "Meribel Valley", "size": "80×30cm · Oil on board", "price": "£3,250", "w": 1000, "h": 371}, {"img": "images/chocolate-stop-meribel-7k8.jpg", "small": "images/easel/chocolate-stop-meribel-7k8.jpg", "title": "Chocolate Stop (Meribel)", "size": "A3 (30×42cm) · Oil on board", "price": "£1,550", "w": 1000, "h": 708}, {"img": "images/courchevele-fet.jpg", "small": "images/easel/courchevele-fet.jpg", "title": "Courchevele", "size": "80×30cm · Oil on board", "price": "£3,250", "w": 1000, "h": 371}, {"img": "images/tignes-evening-13u.jpg", "small": "images/easel/tignes-evening-13u.jpg", "title": "Tignes Evening", "size": "80×30cm · Oil on canvas", "price": "£3,250", "w": 1000, "h": 371}, {"img": "images/folie-douce-fmi.jpg", "small": "images/easel/folie-douce-fmi.jpg", "title": "Folie Douce", "size": "80×30cm · Oil on board", "price": "£3,250", "w": 1000, "h": 374}, {"img": "images/top-of-the-world-fzx.jpg", "small": "images/easel/top-of-the-world-fzx.jpg", "title": "Top of the world!", "size": "80×30cm · Oil on board", "price": "£3,250", "w": 1000, "h": 378}, {"img": "images/massif-jump.jpg", "small": "images/easel/massif-jump.jpg", "title": "Massif Jump", "size": "80×60cm · Oil on board", "price": "£5,950", "w": 1000, "h": 746}, {"img": "images/flaine-diptych-1.jpg", "small": "images/easel/flaine-diptych-1.jpg", "title": "Flaine above the world (2 part diptych)", "size": "Oil on board", "price": "£3,600", "w": 1000, "h": 345}, {"img": "images/flaine-diptych-2.jpg", "small": "images/easel/flaine-diptych-2.jpg", "title": "Flaine 2 part diptych", "size": "Oil on board", "price": "£3,600", "w": 1000, "h": 351}, {"img": "images/alps-sestriere.jpg", "small": "images/easel/alps-sestriere.jpg", "title": "Sestriere", "size": "42×30cm · Oil on canvas", "price": "£1,550", "w": 1000, "h": 697}, {"img": "images/sestriere-2-khr.jpg", "small": "images/easel/sestriere-2-khr.jpg", "title": "Sestriere 2", "size": "A3 (30×42cm) · Oil on board", "price": "£1,550", "w": 1000, "h": 704}, {"img": "images/alps-bubble-lift.jpg", "small": "images/easel/alps-bubble-lift.jpg", "title": "The Bubble Lift", "size": "42×30cm · Oil on canvas", "price": "£1,550", "w": 1000, "h": 675}, {"img": "images/alps-mountain-church.jpg", "small": "images/easel/alps-mountain-church.jpg", "title": "The Mountain Church", "size": "42×30cm · Oil on canvas", "price": "£1,550", "w": 1000, "h": 685}, {"img": "images/alps-squint.jpg", "small": "images/easel/alps-squint.jpg", "title": "Squint", "size": "42×30cm · Oil on canvas", "price": "£1,550", "w": 1000, "h": 701}, {"img": "images/rapid-descent.jpg", "small": "images/easel/rapid-descent.jpg", "title": "Rapid Descent", "size": "42×30cm · Oil on board", "price": "£1,550", "w": 1000, "h": 709}, {"img": "images/alpine-sunset-u12.jpg", "small": "images/easel/alpine-sunset-u12.jpg", "title": "Alpine sunset", "size": "A3 (30×42cm) · Oil on board", "price": "£1,550", "w": 1000, "h": 718}];
+document.getElementById("mwall").innerHTML = MOUNTAINS.map(p=>
+  '<a class="mcard" href="'+viewLink(p)+'">'
+  + '<img loading="lazy" width="'+p.w+'" height="'+p.h+'" src="/'+esc(p.small)+'" alt="'+esc(p.title)+' — oil painting by Tony Parsons">'
+  + '<div class="easel-cap"><span class="t">'+esc(p.title)+'</span><span class="m">'+esc(p.size)+'</span></div></a>').join("");
 </script>
 </body>
 </html>
