@@ -1,0 +1,49 @@
+{
+ "t": "Panoramic Peace and Venice",
+ "updated": "2026-12-18",
+ "n": "Panoramic Peace first, then the three Venice paintings that are still with me. Tap any picture for a closer look.",
+ "paintings": [
+  {
+   "t": "Panoramic Peace",
+   "loc": "Hove seafront",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "panoramic-peace",
+   "img": "images/catalogue/panoramic-peace.jpg",
+   "w": 1200,
+   "h": 450
+  },
+  {
+   "t": "The Greek Quarter",
+   "loc": "Venice",
+   "s": "42×30cm · Oil on canvas",
+   "p": "1550",
+   "room": "the-greek-quarter",
+   "img": "images/catalogue/the-greek-quarter.jpg",
+   "w": 900,
+   "h": 1284,
+   "tall": true
+  },
+  {
+   "t": "Ponte de l'Ogio",
+   "loc": "Venice",
+   "s": "42×30cm · Oil on canvas-covered board",
+   "p": "1550",
+   "room": "pointe-de-l-ogio",
+   "img": "images/catalogue/pointe-de-l-ogio.jpg",
+   "w": 900,
+   "h": 1270,
+   "tall": true
+  },
+  {
+   "t": "Antico Doge",
+   "loc": "Venice",
+   "s": "40×30cm · Oil on canvas",
+   "p": "1550",
+   "room": "antico-doge-3gn",
+   "img": "images/catalogue/antico-doge-3gn.jpg",
+   "w": 1200,
+   "h": 846
+  }
+ ]
+}
