@@ -1,0 +1,182 @@
+{
+ "t": "Méribel and the Alps",
+ "updated": "2026-12-23",
+ "n": "The mountain paintings that are still with me, with this week’s from Méribel first. Tap any picture for a closer look.",
+ "paintings": [
+  {
+   "t": "Inuits",
+   "loc": "Rhodos, Méribel",
+   "s": "80×30cm · Oil on canvas on board",
+   "p": "3250",
+   "room": "inuits-k4w",
+   "img": "images/catalogue/inuits-k4w.jpg",
+   "w": 1200,
+   "h": 453
+  },
+  {
+   "t": "Saulire",
+   "loc": "Saulire, Méribel",
+   "s": "80×30cm · Oil on canvas on board",
+   "p": "3250",
+   "room": "saulire-m7q",
+   "img": "images/catalogue/saulire-m7q.jpg",
+   "w": 1200,
+   "h": 446
+  },
+  {
+   "t": "Meribel Valley",
+   "loc": "Méribel",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "meribel-valley-fy2",
+   "img": "images/catalogue/meribel-valley-fy2.jpg",
+   "w": 1200,
+   "h": 446
+  },
+  {
+   "t": "Chocolate Stop (Meribel)",
+   "loc": "Méribel",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "chocolate-stop-meribel-7k8",
+   "img": "images/catalogue/chocolate-stop-meribel-7k8.jpg",
+   "w": 1200,
+   "h": 850
+  },
+  {
+   "t": "Courchevele",
+   "loc": "Courchevel",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "courchevele-fet",
+   "img": "images/catalogue/courchevele-fet.jpg",
+   "w": 1200,
+   "h": 445
+  },
+  {
+   "t": "Tignes Evening",
+   "loc": "Tignes",
+   "s": "80×30cm · Oil on canvas",
+   "p": "3250",
+   "room": "tignes-evening-13u",
+   "img": "images/catalogue/tignes-evening-13u.jpg",
+   "w": 1200,
+   "h": 446
+  },
+  {
+   "t": "Folie Douce",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "folie-douce-fmi",
+   "img": "images/catalogue/folie-douce-fmi.jpg",
+   "w": 1200,
+   "h": 448
+  },
+  {
+   "t": "Top of the world!",
+   "s": "80×30cm · Oil on board",
+   "p": "3250",
+   "room": "top-of-the-world-fzx",
+   "img": "images/catalogue/top-of-the-world-fzx.jpg",
+   "w": 1200,
+   "h": 453
+  },
+  {
+   "t": "Massif Jump",
+   "s": "80×60cm · Oil on board",
+   "p": "5950",
+   "room": "massif-jump",
+   "img": "images/catalogue/massif-jump.jpg",
+   "w": 1200,
+   "h": 896
+  },
+  {
+   "t": "Flaine above the world (2 part diptych)",
+   "loc": "Flaine",
+   "s": "Oil on board",
+   "p": "3600",
+   "room": "flaine-diptych-1",
+   "img": "images/catalogue/flaine-diptych-1.jpg",
+   "w": 1200,
+   "h": 414
+  },
+  {
+   "t": "Flaine 2 part diptych",
+   "loc": "Flaine",
+   "s": "Oil on board",
+   "p": "3600",
+   "room": "flaine-diptych-2",
+   "img": "images/catalogue/flaine-diptych-2.jpg",
+   "w": 1200,
+   "h": 421
+  },
+  {
+   "t": "Sestriere",
+   "loc": "Sestriere",
+   "s": "42×30cm · Oil on canvas",
+   "p": "1550",
+   "room": "alps-sestriere",
+   "img": "images/catalogue/alps-sestriere.jpg",
+   "w": 1200,
+   "h": 836
+  },
+  {
+   "t": "Sestriere 2",
+   "loc": "Sestriere",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "sestriere-2-khr",
+   "img": "images/catalogue/sestriere-2-khr.jpg",
+   "w": 1200,
+   "h": 845
+  },
+  {
+   "t": "The Bubble Lift",
+   "loc": "Sauze d’Oulx",
+   "s": "42×30cm · Oil on canvas",
+   "p": "1550",
+   "room": "alps-bubble-lift",
+   "img": "images/catalogue/alps-bubble-lift.jpg",
+   "w": 1200,
+   "h": 810
+  },
+  {
+   "t": "The Mountain Church",
+   "loc": "Sauze d’Oulx",
+   "s": "42×30cm · Oil on canvas",
+   "p": "1550",
+   "room": "alps-mountain-church",
+   "img": "images/catalogue/alps-mountain-church.jpg",
+   "w": 1200,
+   "h": 822
+  },
+  {
+   "t": "Squint",
+   "loc": "Sauze d’Oulx",
+   "s": "42×30cm · Oil on canvas",
+   "p": "1550",
+   "room": "alps-squint",
+   "img": "images/catalogue/alps-squint.jpg",
+   "w": 1200,
+   "h": 841
+  },
+  {
+   "t": "Rapid Descent",
+   "s": "42×30cm · Oil on board",
+   "p": "1550",
+   "room": "rapid-descent",
+   "img": "images/catalogue/rapid-descent.jpg",
+   "w": 1200,
+   "h": 851
+  },
+  {
+   "t": "Alpine sunset",
+   "s": "A3 (30×42cm) · Oil on board",
+   "p": "1550",
+   "room": "alpine-sunset-u12",
+   "img": "images/catalogue/alpine-sunset-u12.jpg",
+   "w": 1200,
+   "h": 861
+  }
+ ]
+}
