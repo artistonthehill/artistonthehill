@@ -113,6 +113,17 @@
   .days button span{display:block;padding:7px 8px 8px;font-size:.92rem}
   .days button[aria-pressed="true"]{border-color:var(--teal)}
   .days button[aria-pressed="true"] span{color:var(--teal);font-weight:500}
+  /* form first: straight under a shallow photo, so the name box is on the first screen */
+  .hero{margin-top:14px}
+  .hero img{aspect-ratio:2/1;object-fit:cover;object-position:50% 38%}
+  .ask{margin-top:6px}
+  h1.lead{font-size:1.55rem;margin:14px 0 2px;padding:0;line-height:1.15}
+  .ask label{margin-top:12px}
+  .ask .whichq{margin-top:16px}
+  .ask button#t-send{margin-top:16px}
+  .ask .err{min-height:0}
+  .ask .small{margin-top:14px}
+  @media(min-width:700px){ .hero img{aspect-ratio:auto} }
 </style>
 </head>
 <body>
@@ -123,21 +134,20 @@
 
 <div class="hero"><img src="/images/easel-tony.jpg" alt="Tony Parsons painting at his easel in the mountains"></div>
 
-<h1 id="t-h1">See this painting <em>when it&rsquo;s finished.</em></h1>
-<p class="note" id="t-msg">Leave your first name and a WhatsApp number or email, and I will send you a picture of the finished painting later today.</p>
-
 <form class="ask" id="ask" novalidate>
-  <div id="which" hidden>
-    <p class="whichq" id="t-which"></p>
-    <div class="days" id="days"></div>
-  </div>
+  <h1 id="t-h1" class="lead">See this painting <em>when it&rsquo;s finished.</em></h1>
   <label for="f-name" id="t-name">Your first name</label>
   <input id="f-name" type="text" autocomplete="given-name" autocapitalize="words" maxlength="40">
   <label for="f-contact" id="t-contact">WhatsApp number or email</label>
   <input id="f-contact" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80">
   <p class="hint" id="t-hint">Please include the country code, e.g. +44.</p>
+  <div id="which" hidden>
+    <p class="whichq" id="t-which"></p>
+    <div class="days" id="days"></div>
+  </div>
   <button type="submit" id="t-send">Send</button>
   <p class="err" id="err" role="alert"></p>
+  <p class="small" id="t-msg">Leave your first name and a WhatsApp number or email, and I will send you a picture of the finished painting later today.</p>
 </form>
 <p class="thanks" id="thanks" role="status" hidden></p>
 
