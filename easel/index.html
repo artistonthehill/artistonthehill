@@ -141,12 +141,12 @@
   <label for="f-contact" id="t-contact">WhatsApp number or email</label>
   <input id="f-contact" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80">
   <p class="hint" id="t-hint">Please include the country code, e.g. +44.</p>
+  <button type="submit" id="t-send">Send</button>
+  <p class="err" id="err" role="alert"></p>
   <div id="which" hidden>
     <p class="whichq" id="t-which"></p>
     <div class="days" id="days"></div>
   </div>
-  <button type="submit" id="t-send">Send</button>
-  <p class="err" id="err" role="alert"></p>
   <p class="small" id="t-msg">Leave your first name and a WhatsApp number or email, and I will send you a picture of the finished painting later today.</p>
 </form>
 <p class="thanks" id="thanks" role="status" hidden></p>
@@ -270,7 +270,7 @@ $("ask").addEventListener("submit",ev=>{
   const t=T[LANG], name=$("f-name").value.trim().replace(/\s+/g," "), contact=$("f-contact").value.trim();
   if(!name){ $("err").textContent=t.eName; $("f-name").focus(); return; }
   if(!okContact(contact)){ $("err").textContent=t.eContact; $("f-contact").focus(); return; }
-  if(DAYS.length>1&&!DAY){ $("err").textContent=t.eWhich; $("which").scrollIntoView({block:"center",behavior:"smooth"}); return; }
+  if(DAYS.length>1&&!DAY){ WAITING=true; $("err").textContent=t.eWhich; $("which").scrollIntoView({block:"center",behavior:"smooth"}); return; }
   $("err").textContent=""; const btn=$("t-send"); btn.disabled=true;
   /* The name and contact travel as the tracker's "code", which the alert email and the
      private Beacons log both carry. Nothing is written to this site. */
@@ -296,7 +296,7 @@ $("ask").addEventListener("submit",ev=>{
 /* Which painting did they see? One card serves the whole trip, and people sign later from a photo of it,
    so when there is more than one painting day they pick the picture. Today's is chosen for them only
    while the easel is likely to be up (09:00 to 16:30 on its own day). */
-let DAYS=[], DAY="";
+let DAYS=[], DAY="", WAITING=false;
 fetch("/easel/days.json?v="+Date.now()).then(r=>r.ok?r.json():[]).then(list=>{
   const d=new Date(), today=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   DAYS=(list||[]).slice(-4); if(!DAYS.length) return;
@@ -307,7 +307,8 @@ fetch("/easel/days.json?v="+Date.now()).then(r=>r.ok?r.json():[]).then(list=>{
     const im=document.createElement("img"); im.src=x.img+(x.date===today?"?v="+Date.now():""); im.alt=x.label;
     const sp=document.createElement("span"); sp.textContent=x.label; b.appendChild(im); b.appendChild(sp);
     b.addEventListener("click",()=>{ DAY=x.k; $("err").textContent="";
-      box.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",o===b?"true":"false")); });
+      box.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",o===b?"true":"false"));
+      if(WAITING){ WAITING=false; $("t-send").click(); } });
     box.appendChild(b);
     if(x.date===today&&hm>=540&&hm<=990){ DAY=x.k; b.setAttribute("aria-pressed","true"); }
   });
