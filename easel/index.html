@@ -124,6 +124,7 @@
   .ask .err{min-height:0}
   .ask .small{margin-top:14px}
   @media(min-width:700px){ .hero img{aspect-ratio:auto} }
+  .days .noimg{aspect-ratio:16/10;background:var(--teal);opacity:.16}
 </style>
 </head>
 <body>
@@ -207,42 +208,42 @@ const T={
   msg:"Leave your first name and a WhatsApp number or email, and I will send you a picture of the finished painting later today.",
   name:"Your first name",contact:"WhatsApp number or email",hint:"Please include the country code, e.g. +44.",
   send:"Send",
-  which:"Which painting did you see?",eWhich:"Please tap the painting you saw.",eName:"Please add your first name.",eContact:"Please add a WhatsApp number or an email address.",
+  today:"Today",which:"Which painting did you see?",eWhich:"Please tap the painting you saw.",eName:"Please add your first name.",eContact:"Please add a WhatsApp number or an email address.",
   fail:"That didn\u2019t send from this phone. Tap below and it will reach me as a message instead.",wa:"Send by WhatsApp",sms:"Send as a text message",
   thanks:"Thank you, {n}. The picture will be with you later today."},
  fr:{h1:"Voir ce tableau <em>une fois termin\u00e9.</em>",
   msg:"Laissez votre pr\u00e9nom et un num\u00e9ro WhatsApp ou une adresse e-mail\u00a0: je vous enverrai une photo du tableau termin\u00e9 plus tard dans la journ\u00e9e.",
   name:"Votre pr\u00e9nom",contact:"Num\u00e9ro WhatsApp ou e-mail",hint:"Avec l\u2019indicatif du pays, par ex. +33.",
   send:"Envoyer", 
-  which:"Quel tableau avez-vous vu\u00a0?",eWhich:"Touchez le tableau que vous avez vu.",eName:"Il manque votre pr\u00e9nom.",eContact:"Il me faut un num\u00e9ro WhatsApp ou une adresse e-mail.",
+  today:"Aujourd\u2019hui",which:"Quel tableau avez-vous vu\u00a0?",eWhich:"Touchez le tableau que vous avez vu.",eName:"Il manque votre pr\u00e9nom.",eContact:"Il me faut un num\u00e9ro WhatsApp ou une adresse e-mail.",
   fail:"L\u2019envoi n\u2019a pas abouti depuis ce t\u00e9l\u00e9phone. Touchez ci-dessous et cela me parviendra par message.",wa:"Envoyer par WhatsApp",sms:"Envoyer par SMS",
   thanks:"Merci, {n}. La photo vous parviendra plus tard dans la journ\u00e9e."},
  de:{h1:"Dieses Bild sehen, <em>wenn es fertig ist.</em>",
   msg:"Hinterlassen Sie Ihren Vornamen und eine WhatsApp-Nummer oder E-Mail-Adresse \u2013 ich schicke Ihnen sp\u00e4ter am Tag ein Foto des fertigen Bildes.",
   name:"Ihr Vorname",contact:"WhatsApp-Nummer oder E-Mail",hint:"Bitte mit L\u00e4ndervorwahl, z.\u00a0B. +49.",
   send:"Senden", 
-  which:"Welches Bild haben Sie gesehen?",eWhich:"Bitte tippen Sie auf das Bild, das Sie gesehen haben.",eName:"Bitte geben Sie Ihren Vornamen an.",eContact:"Bitte geben Sie eine WhatsApp-Nummer oder E-Mail-Adresse an.",
+  today:"Heute",which:"Welches Bild haben Sie gesehen?",eWhich:"Bitte tippen Sie auf das Bild, das Sie gesehen haben.",eName:"Bitte geben Sie Ihren Vornamen an.",eContact:"Bitte geben Sie eine WhatsApp-Nummer oder E-Mail-Adresse an.",
   fail:"Das Senden hat von diesem Telefon aus nicht geklappt. Tippen Sie unten, dann erreicht es mich als Nachricht.",wa:"Per WhatsApp senden",sms:"Per SMS senden",
   thanks:"Danke, {n}. Das Foto kommt sp\u00e4ter am Tag."},
  es:{h1:"Vea este cuadro <em>cuando est\u00e9 terminado.</em>",
   msg:"Deje su nombre y un n\u00famero de WhatsApp o un correo electr\u00f3nico, y le enviar\u00e9 una foto del cuadro terminado a lo largo del d\u00eda.",
   name:"Su nombre",contact:"N\u00famero de WhatsApp o correo electr\u00f3nico",hint:"Con el prefijo del pa\u00eds, p. ej. +34.",
   send:"Enviar", 
-  which:"\u00bfQu\u00e9 cuadro vio?",eWhich:"Toque el cuadro que vio.",eName:"Falta su nombre.",eContact:"Falta un n\u00famero de WhatsApp o un correo electr\u00f3nico.",
+  today:"Hoy",which:"\u00bfQu\u00e9 cuadro vio?",eWhich:"Toque el cuadro que vio.",eName:"Falta su nombre.",eContact:"Falta un n\u00famero de WhatsApp o un correo electr\u00f3nico.",
   fail:"No se ha podido enviar desde este tel\u00e9fono. Toque abajo y me llegar\u00e1 como mensaje.",wa:"Enviar por WhatsApp",sms:"Enviar por SMS",
   thanks:"Gracias, {n}. Recibir\u00e1 la foto a lo largo del d\u00eda."},
  it:{h1:"Guardi questo dipinto <em>quando sar\u00e0 finito.</em>",
   msg:"Lasci il suo nome e un numero WhatsApp o un indirizzo e-mail: le mander\u00f2 una foto del dipinto finito pi\u00f9 tardi in giornata.",
   name:"Il suo nome",contact:"Numero WhatsApp o e-mail",hint:"Con il prefisso internazionale, ad es. +39.",
   send:"Invia", 
-  which:"Quale dipinto ha visto?",eWhich:"Tocchi il dipinto che ha visto.",eName:"Manca il suo nome.",eContact:"Manca un numero WhatsApp o un indirizzo e-mail.",
+  today:"Oggi",which:"Quale dipinto ha visto?",eWhich:"Tocchi il dipinto che ha visto.",eName:"Manca il suo nome.",eContact:"Manca un numero WhatsApp o un indirizzo e-mail.",
   fail:"L\u2019invio non \u00e8 riuscito da questo telefono. Tocchi qui sotto e mi arriver\u00e0 come messaggio.",wa:"Invia con WhatsApp",sms:"Invia come SMS",
   thanks:"Grazie, {n}. La foto arriver\u00e0 pi\u00f9 tardi in giornata."},
  ru:{h1:"Посмотрите эту картину, <em>когда она будет готова.</em>",
   msg:"Оставьте своё имя и номер WhatsApp или адрес электронной почты — сегодня, чуть позже, я пришлю вам фото готовой картины.",
   name:"Ваше имя",contact:"Номер WhatsApp или e-mail",hint:"С кодом страны, например +7.",
   send:"Отправить", 
-  which:"Какую картину вы видели?",eWhich:"Пожалуйста, выберите картину, которую вы видели.",eName:"Пожалуйста, укажите имя.",eContact:"Пожалуйста, укажите номер WhatsApp или e-mail.",
+  today:"Сегодня",which:"Какую картину вы видели?",eWhich:"Пожалуйста, выберите картину, которую вы видели.",eName:"Пожалуйста, укажите имя.",eContact:"Пожалуйста, укажите номер WhatsApp или e-mail.",
   fail:"С этого телефона отправить не удалось. Нажмите ниже — и я получу это сообщением.",wa:"Отправить в WhatsApp",sms:"Отправить по SMS",
   thanks:"Спасибо, {n}. Фото придёт сегодня, чуть позже."}
 };
@@ -251,7 +252,7 @@ let LANG="en";
 function setLang(l){
   if(!T[l]) l="en"; LANG=l; const t=T[l];
   document.documentElement.lang=l;
-  $("t-h1").innerHTML=t.h1; $("t-msg").textContent=t.msg; $("t-name").textContent=t.name; $("t-which").textContent=t.which;
+  $("t-h1").innerHTML=t.h1; $("t-msg").textContent=t.msg; $("t-name").textContent=t.name; $("t-which").textContent=t.which; relabelDays();
   $("t-contact").textContent=t.contact; $("t-hint").textContent=t.hint; $("t-send").textContent=t.send;
   $("err").textContent="";
   if(SENT) $("thanks").textContent=t.thanks.replace("{n}",SENT);
@@ -296,21 +297,28 @@ $("ask").addEventListener("submit",ev=>{
 /* Which painting did they see? One card serves the whole trip, and people sign later from a photo of it,
    so when there is more than one painting day they pick the picture. Today's is chosen for them only
    while the easel is likely to be up (09:00 to 16:30 on its own day). */
-let DAYS=[], DAY="", WAITING=false;
+let DAYS=[], DAY="", WAITING=false, TODAY="";
+function dayLabel(x){ if(x.label) return x.label; if(x.date===TODAY) return T[LANG].today;
+  const p=(x.date||"").split("-"); return p.length===3 ? (+p[2])+"/"+(+p[1]) : ""; }
+function relabelDays(){ try{ document.querySelectorAll("#days button").forEach(b=>{ const x=DAYS.find(d=>d.k===b.dataset.k); if(x) b.querySelector("span").textContent=dayLabel(x); }); }catch(e){} }
 fetch("/easel/days.json?v="+Date.now()).then(r=>r.ok?r.json():[]).then(list=>{
-  const d=new Date(), today=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const d=new Date(); TODAY=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   DAYS=(list||[]).slice(-4); if(!DAYS.length) return;
+  /* If today's painting has not been added yet, offer a plain "Today" tile, so people at the easel
+     early in the morning are not filed under yesterday's painting. */
+  if(!DAYS.some(x=>x.date===TODAY)) DAYS.push({k:"today-"+TODAY,label:"",img:"",date:TODAY});
   if(DAYS.length===1){ DAY=DAYS[0].k; return; }
   const hm=d.getHours()*60+d.getMinutes(), box=$("days");
   DAYS.slice().reverse().forEach(x=>{
     const b=document.createElement("button"); b.type="button"; b.dataset.k=x.k; b.setAttribute("aria-pressed","false");
-    const im=document.createElement("img"); im.src=x.img+(x.date===today?"?v="+Date.now():""); im.alt=x.label;
-    const sp=document.createElement("span"); sp.textContent=x.label; b.appendChild(im); b.appendChild(sp);
+    if(x.img){ const im=document.createElement("img"); im.src=x.img+(x.date===TODAY?"?v="+Date.now():""); im.alt=""; b.appendChild(im); }
+    else { const ph=document.createElement("div"); ph.className="noimg"; b.appendChild(ph); }
+    const sp=document.createElement("span"); sp.textContent=dayLabel(x); b.appendChild(sp);
     b.addEventListener("click",()=>{ DAY=x.k; $("err").textContent="";
       box.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",o===b?"true":"false"));
       if(WAITING){ WAITING=false; $("t-send").click(); } });
     box.appendChild(b);
-    if(x.date===today&&hm>=540&&hm<=990){ DAY=x.k; b.setAttribute("aria-pressed","true"); }
+    if(x.date===TODAY&&hm>=540&&hm<=990){ DAY=x.k; b.setAttribute("aria-pressed","true"); }
   });
   $("which").hidden=false;
 }).catch(()=>{});

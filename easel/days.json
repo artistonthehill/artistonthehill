@@ -10,5 +10,11 @@
   "label": "Rhodos",
   "img": "/images/easel/inuits-k4w.jpg",
   "date": "2026-12-23"
+ },
+ {
+  "k": "dec24",
+  "label": "",
+  "img": "/images/now.jpg",
+  "date": "2026-12-24"
  }
 ]
