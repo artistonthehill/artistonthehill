@@ -16,5 +16,11 @@
   "label": "Antarès",
   "img": "/images/easel/meribel-24-dec-x7p.jpg",
   "date": "2026-12-24"
+ },
+ {
+  "k": "dec25",
+  "label": "Christmas Day",
+  "img": "/images/easel/christmas-day-p5t.jpg",
+  "date": "2026-12-25"
  }
 ]
