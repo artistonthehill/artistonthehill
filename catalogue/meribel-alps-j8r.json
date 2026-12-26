@@ -1,8 +1,28 @@
 {
  "t": "Méribel and the Alps",
- "updated": "2026-12-23",
+ "updated": "2026-12-26",
  "n": "The mountain paintings that are still with me, with this week’s from Méribel first. Tap any picture for a closer look.",
  "paintings": [
+  {
+   "t": "Christmas Day",
+   "loc": "Saulire, Méribel",
+   "s": "80×30cm · Oil on canvas on board",
+   "p": "3250",
+   "room": "christmas-day-p5t",
+   "img": "images/catalogue/christmas-day-p5t.jpg",
+   "w": 1200,
+   "h": 450
+  },
+  {
+   "t": "Christmas Eve Meribel 2026",
+   "loc": "Outside the Antarès, Méribel",
+   "s": "80×30cm · Oil on canvas on board",
+   "p": "3250",
+   "room": "meribel-24-dec-x7p",
+   "img": "images/catalogue/meribel-24-dec-x7p.jpg",
+   "w": 1200,
+   "h": 450
+  },
   {
    "t": "Inuits",
    "loc": "Rhodos, Méribel",
